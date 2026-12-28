@@ -8,8 +8,8 @@ A personal UI kit for my websites: 43 styled, accessible React components with l
 
 You need React 19 and Tailwind CSS 4.
 
-1. Download `szym-ui-0.1.0.tgz` from the [latest release](https://github.com/podwyszynskiszymon-dolar/szym-ui/releases/latest) into your website, for example into `vendor/`.
-2. Run `npm install ./vendor/szym-ui-0.1.0.tgz`.
+1. Download `szym-ui-0.2.0.tgz` from the [latest release](https://github.com/podwyszynskiszymon-dolar/szym-ui/releases/latest) into your website, for example into `vendor/`.
+2. Run `npm install ./vendor/szym-ui-0.2.0.tgz`.
 3. Add the theme to your main CSS file:
 
 ```css

@@ -25,10 +25,10 @@ export function Progress({ className, label, showValue, indicatorClassName, ...p
       {showValue && (
         <BaseProgress.Value className="col-start-2 text-sm tabular-nums text-muted-foreground" />
       )}
-      <BaseProgress.Track className="col-span-full h-3.5 overflow-hidden rounded-full bg-track shadow-mini-inset">
+      <BaseProgress.Track className="col-span-full h-3.5 overflow-hidden rounded-mini bg-track shadow-mini-inset">
         <BaseProgress.Indicator
           className={mergeClass(
-            "rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none data-indeterminate:w-1/3 data-indeterminate:animate-pulse",
+            "rounded-mini bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none data-indeterminate:w-1/3 data-indeterminate:animate-pulse",
             indicatorClassName,
           )}
         />

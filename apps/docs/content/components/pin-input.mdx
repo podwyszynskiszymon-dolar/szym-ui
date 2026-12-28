@@ -17,6 +17,19 @@ Give both the same `id`.
 <PinInput id="code" />
 ```
 
+## Wrong codes
+
+Set `invalid` when a code is rejected. The cells turn to the error colour and shake once. Clear it when the value changes, so the next wrong code shakes again.
+
+```tsx
+<PinInput
+  aria-label="Verification code"
+  invalid={wrong}
+  onValueChange={() => setWrong(false)}
+  onValueComplete={async (code) => setWrong(!(await check(code)))}
+/>
+```
+
 ## Props
 
 | Prop | Type | Default | What it does |
@@ -28,6 +41,7 @@ Give both the same `id`.
 | `onValueChange` | `(value: string) => void` | None | Runs when the value changes. |
 | `onValueComplete` | `(value: string) => void` | None | Runs when every cell is filled. |
 | `validationType` | `"numeric" \| "alpha" \| "alphanumeric" \| "none"` | `"numeric"` | Allowed characters. |
+| `invalid` | `boolean` | `false` | Marks the code as wrong and shakes the cells once. |
 | `mask` | `boolean` | `false` | Hides the typed characters. |
 | `getCellLabel` | `(index, length) => string` | None | Screen reader names for the cells after the first. |
 | `name` | `string` | None | Field name used when a form is submitted. |

@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Button } from "szym-ui";
 
 export default function ButtonVariantsDemo() {
@@ -10,7 +10,9 @@ export default function ButtonVariantsDemo() {
       <Button size="sm" variant="secondary">Secondary</Button>
       <Button size="sm" variant="outline">Outline</Button>
       <Button size="sm" variant="ghost">Ghost</Button>
-      <Button size="sm" variant="destructive">Destructive</Button>
+      <Button size="sm" variant="destructive">
+        <Trash2 aria-hidden className="size-4" /> Destructive
+      </Button>
       <Button size="sm" variant="link">Link</Button>
       <Button size="icon" aria-label="Add">
         <Plus aria-hidden className="size-5" />

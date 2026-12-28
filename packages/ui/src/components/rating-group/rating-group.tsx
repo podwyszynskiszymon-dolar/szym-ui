@@ -30,6 +30,8 @@ export function RatingGroup({
 }: RatingGroupProps) {
   const [internal, setInternal] = useState(defaultValue);
   const [hovered, setHovered] = useState<number | null>(null);
+  // Changes on every pick, so the stars remount and replay the pop.
+  const [picks, setPicks] = useState(0);
   const current = value === undefined ? internal : value;
   const interactive = !props.disabled && !props.readOnly;
   const shown = (interactive ? hovered : null) ?? current ?? 0;
@@ -41,6 +43,7 @@ export function RatingGroup({
       onValueChange={(next) => {
         if (next === null) return;
         setInternal(next);
+        setPicks((count) => count + 1);
         onValueChange?.(next);
       }}
       onMouseLeave={() => setHovered(null)}
@@ -48,6 +51,7 @@ export function RatingGroup({
     >
       {Array.from({ length: max }, (_, index) => {
         const item = index + 1;
+        const popping = picks > 0 && current !== null && item <= current;
         return (
           <Radio.Root
             key={item}
@@ -55,14 +59,17 @@ export function RatingGroup({
             aria-label={getItemLabel(item, max)}
             onMouseEnter={() => setHovered(item)}
             className={cn(
-              "inline-flex rounded-mini p-0.5 outline-primary transition-transform focus-visible:outline-2 motion-reduce:transition-none",
+              "inline-flex rounded-mini p-0.5 outline-primary-text transition-transform focus-visible:outline-2 motion-reduce:transition-none",
               interactive && "cursor-pointer active:scale-90",
             )}
           >
             <Star
+              key={popping ? picks : 0}
               aria-hidden
+              style={popping ? { animationDelay: `${index * 45}ms` } : undefined}
               className={cn(
-                "size-7 transition-colors motion-reduce:transition-none",
+                "size-7 transition-colors motion-reduce:animate-none motion-reduce:transition-none",
+                popping && "animate-pop",
                 item <= shown
                   ? "fill-rating text-rating"
                   : "fill-transparent text-border-input-hover",

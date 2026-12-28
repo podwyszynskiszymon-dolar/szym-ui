@@ -5,7 +5,7 @@ import { getHeadings } from "@/lib/content";
 import { allPages, type Page } from "@/lib/nav";
 
 const pagerLink =
-  "flex items-center gap-2 rounded-input border border-border px-4 py-3 text-sm font-medium outline-offset-2 outline-primary transition-colors hover:bg-muted focus-visible:outline-2";
+  "flex items-center gap-2 rounded-input border border-border px-4 py-3 text-sm font-medium outline-offset-2 outline-primary-text transition-colors hover:bg-muted focus-visible:outline-2";
 
 export async function DocPage({
   page,
@@ -55,7 +55,7 @@ export async function DocPage({
             <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
               {headings.map((heading) => (
                 <li key={heading.id} className={heading.level === 3 ? "pl-3" : undefined}>
-                  <a href={`#${heading.id}`} className="rounded-xs outline-primary hover:text-foreground focus-visible:outline-2">
+                  <a href={`#${heading.id}`} className="rounded-mini outline-primary-text hover:text-foreground focus-visible:outline-2">
                     {heading.text}
                   </a>
                 </li>

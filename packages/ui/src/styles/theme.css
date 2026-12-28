@@ -13,11 +13,13 @@
   --foreground-alt: #525252;
   --muted: #f4f4f5;
   --muted-foreground: #67676c;
-  --primary: #18181b;
+  --primary: #9f1239;
   --primary-foreground: #ffffff;
+  --primary-text: var(--primary);
+  --highlight: color-mix(in oklab, var(--primary) 10%, transparent);
   --accent: #e1f3fe;
   --accent-foreground: #082f49;
-  --destructive: #d91a45;
+  --destructive: #c62a12;
   --destructive-foreground: #ffffff;
   --rating: #f59e0b;
   --border: #18181b1a;
@@ -31,7 +33,15 @@
   --shadow-color-btn: 0px 1px 0px 1px #00000008;
   --shadow-color-card: 0px 2px 0px 1px #0000000a;
   --shadow-color-popover: 0px 7px 12px 3px #18181b1a;
-  --radius-base: 9px;
+  /* Petal corners: top left and bottom right are round, the other two are tight. */
+  --radius-base: 14px;
+  --radius-tight: 3px;
+  /* Internal: items turn this off while a gliding highlight sits behind them. */
+  --item-highlight: var(--highlight);
+}
+
+[data-gliding] {
+  --item-highlight: transparent;
 }
 
 .dark,
@@ -43,11 +53,13 @@
   --foreground-alt: #b3b3b3;
   --muted: #27272a;
   --muted-foreground: #a0a0a6;
-  --primary: #f5f5f5;
-  --primary-foreground: #0d0d0d;
+  --primary: #c01a4c;
+  --primary-foreground: #ffffff;
+  --primary-text: oklch(from var(--primary) 0.72 calc(c * 0.85) h);
+  --highlight: color-mix(in oklab, var(--primary) 25%, transparent);
   --accent: #cfeafc;
   --accent-foreground: #082f49;
-  --destructive: #f43e5c;
+  --destructive: #ff6f52;
   --destructive-foreground: #0d0d0d;
   --rating: #fdffa4;
   --border: #f5f5f51a;
@@ -60,6 +72,7 @@
   --shadow-color-btn: 0px 1px 0px 1px #00000033;
   --shadow-color-card: 0px 2px 0px 1px #00000066;
   --shadow-color-popover: 0px 7px 12px 3px #0000004d;
+  --item-highlight: var(--highlight);
 }
 
 @theme inline {
@@ -71,6 +84,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-highlight: var(--highlight);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -88,13 +103,67 @@
   --shadow-btn: var(--shadow-color-btn);
   --shadow-card: var(--shadow-color-card);
   --shadow-popover: var(--shadow-color-popover);
-
-  --radius-input: var(--radius-base);
-  --radius-item: calc(var(--radius-base) - 2px);
-  --radius-mini: calc(var(--radius-base) - 4px);
-  --radius-card-sm: calc(var(--radius-base) + 1px);
-  --radius-card: calc(var(--radius-base) + 7px);
+  /* Two values each, so they only work with whole-element classes such as rounded-input. */
+  --radius-input: var(--radius-base) var(--radius-tight);
+  --radius-item: calc(var(--radius-base) * 0.72) calc(var(--radius-tight) * 0.8);
+  --radius-mini: calc(var(--radius-base) * 0.5) calc(var(--radius-tight) * 0.7);
+  --radius-card-sm: calc(var(--radius-base) * 1.2) calc(var(--radius-tight) * 1.3);
+  --radius-card: calc(var(--radius-base) * 1.6) calc(var(--radius-tight) * 1.6);
+  --radius-leaf: 50% 15%;
 
   --spacing-input: 3rem;
   --spacing-input-sm: 2.5rem;
+
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-pop: szym-pop 420ms var(--ease-spring) backwards;
+  --animate-shake: szym-shake 420ms ease-in-out;
+
+  @keyframes szym-pop {
+    0% {
+      scale: 0.6;
+    }
+    50% {
+      scale: 1.3;
+      rotate: -10deg;
+    }
+    100% {
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+  @keyframes szym-shake {
+    0%,
+    100% {
+      translate: 0;
+    }
+    20%,
+    60% {
+      translate: -6px;
+    }
+    40%,
+    80% {
+      translate: 6px;
+    }
+  }
+}
+
+/* Error text with a warning icon, so it doesn't rely on colour alone. */
+@utility field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--destructive);
+  &::before {
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.125rem;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 }

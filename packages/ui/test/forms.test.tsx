@@ -178,6 +178,36 @@ describe("PinInput", () => {
   });
 });
 
+describe("PinInput errors", () => {
+  it("marks every cell invalid", async () => {
+    const { container, rerender } = render(<PinInput aria-label="Code" length={4} />);
+    expect(container.querySelector("[data-invalid]")).toBeNull();
+    rerender(<PinInput aria-label="Code" length={4} invalid />);
+    expect(container.firstElementChild).toHaveAttribute("data-invalid");
+    for (const cell of screen.getAllByRole("textbox")) {
+      expect(cell).toHaveAttribute("aria-invalid", "true");
+    }
+    await expectAccessible();
+  });
+});
+
+describe("Gliding highlight", () => {
+  it("takes over with one pressed toggle and steps back with several", async () => {
+    render(
+      <ToggleGroup.Root multiple aria-label="Style" defaultValue={["b"]}>
+        <ToggleGroup.Item value="b">Bold</ToggleGroup.Item>
+        <ToggleGroup.Item value="i">Italic</ToggleGroup.Item>
+      </ToggleGroup.Root>,
+    );
+    const group = screen.getByRole("group", { name: "Style" });
+    expect(group).toHaveAttribute("data-gliding");
+    await userEvent.click(screen.getByRole("button", { name: "Italic" }));
+    await waitFor(() => expect(group).not.toHaveAttribute("data-gliding"));
+    await userEvent.click(screen.getByRole("button", { name: "Bold" }));
+    await waitFor(() => expect(group).toHaveAttribute("data-gliding"));
+  });
+});
+
 describe("RatingGroup", () => {
   it("rates by click and keyboard", async () => {
     const onChange = vi.fn();

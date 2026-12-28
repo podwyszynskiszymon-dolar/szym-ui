@@ -4,8 +4,10 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      radius: ["input", "item", "mini", "card", "card-sm"],
+      radius: ["input", "item", "mini", "card", "card-sm", "leaf"],
       shadow: ["mini", "mini-inset", "btn", "card", "popover"],
+      ease: ["spring", "glide"],
+      animate: ["pop", "shake"],
       spacing: ["input", "input-sm"],
     },
   },

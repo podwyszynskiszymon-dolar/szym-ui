@@ -4,6 +4,7 @@ import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { Toolbar } from "@base-ui/react/toolbar";
 import type { ComponentProps } from "react";
+import { Glide } from "../../lib/motion";
 import { toggleItem } from "../../lib/recipes";
 import { mergeClass, styled } from "../../lib/utils";
 
@@ -32,11 +33,24 @@ export const Separator = /* @__PURE__ */ styled(
   "bg-border data-[orientation=vertical]:mx-1 data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch data-[orientation=horizontal]:my-1 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",
   "Toolbar.Separator",
 );
-export const ToggleGroup = /* @__PURE__ */ styled(
-  BaseToggleGroup,
-  "flex items-center gap-1",
-  "Toolbar.ToggleGroup",
-);
+export function ToggleGroup<Value extends string>({
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof BaseToggleGroup<Value>>) {
+  return (
+    <BaseToggleGroup
+      {...props}
+      className={mergeClass(
+        "relative isolate flex items-center gap-1",
+        className,
+      )}
+    >
+      <Glide match="[data-pressed]" className="duration-300" />
+      {children}
+    </BaseToggleGroup>
+  );
+}
 
 /** Toggle button that takes part in the toolbar's arrow-key navigation. */
 export function ToggleItem({ className, ...props }: ComponentProps<typeof Toggle>) {

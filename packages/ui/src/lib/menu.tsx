@@ -4,6 +4,7 @@ import { Menu } from "@base-ui/react/menu";
 import { Separator as BaseSeparator } from "@base-ui/react/separator";
 import { Check, ChevronRight } from "lucide-react";
 import type { ComponentProps } from "react";
+import { Glide } from "./motion";
 import { groupLabel, listItem, listSeparator, menuPopup, positioner } from "./recipes";
 import { cn, mergeClass, styled } from "./utils";
 
@@ -24,6 +25,7 @@ export function Content({
   align = "start",
   sideOffset = 8,
   alignOffset,
+  children,
   ...props
 }: MenuContentProps) {
   return (
@@ -35,7 +37,10 @@ export function Content({
         sideOffset={sideOffset}
         alignOffset={alignOffset}
       >
-        <Menu.Popup {...props} className={mergeClass(menuPopup, className)} />
+        <Menu.Popup {...props} className={mergeClass(menuPopup, className)}>
+          <Glide match="[data-highlighted]" cascadeItems />
+          {children}
+        </Menu.Popup>
       </Menu.Positioner>
     </Menu.Portal>
   );
@@ -99,7 +104,7 @@ export function RadioItem({
     <Menu.RadioItem {...props} className={mergeClass(cn(listItem, "pr-9"), className)}>
       {children}
       <Menu.RadioItemIndicator className="absolute right-3">
-        <span aria-hidden className="block size-2 rounded-full bg-foreground" />
+        <span aria-hidden className="block size-2 rounded-leaf bg-primary-text" />
       </Menu.RadioItemIndicator>
     </Menu.RadioItem>
   );
@@ -115,7 +120,7 @@ export function SubTrigger({
   return (
     <Menu.SubmenuTrigger
       {...props}
-      className={mergeClass(cn(listItem, "data-popup-open:bg-muted"), className)}
+      className={mergeClass(cn(listItem, "data-popup-open:not-data-highlighted:bg-highlight"), className)}
     >
       {children}
       <ChevronRight aria-hidden className="ml-auto size-4 text-muted-foreground" />

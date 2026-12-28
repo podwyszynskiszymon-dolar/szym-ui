@@ -9,7 +9,7 @@ export function PickerTrigger({ label, disabled }: { label: string; disabled?: b
     <Popover.Trigger
       aria-label={label}
       disabled={disabled}
-      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-mini text-muted-foreground outline-primary transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 data-disabled:pointer-events-none"
+      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-mini text-muted-foreground outline-primary-text transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 data-disabled:pointer-events-none"
     >
       <CalendarDays aria-hidden className="size-5" />
     </Popover.Trigger>

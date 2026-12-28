@@ -3,13 +3,14 @@
 import { Select } from "@base-ui/react/select";
 import { Check, ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
 import type { ComponentProps } from "react";
+import { Glide } from "../../lib/motion";
 import {
   fieldBox,
   focusRing,
   groupLabel,
   listItem,
   listSeparator,
-  popup,
+  listPopup,
   positioner,
 } from "../../lib/recipes";
 import { cn, mergeClass, styled } from "../../lib/utils";
@@ -78,12 +79,13 @@ export function Content({
           {...props}
           className={mergeClass(
             cn(
-              popup,
-              "max-h-[min(var(--available-height),24rem)] min-w-(--anchor-width) overflow-y-auto p-1",
+              listPopup,
+              "max-h-[min(var(--available-height),24rem)] min-w-(--anchor-width)",
             ),
             className,
           )}
         >
+          <Glide match="[data-highlighted]" cascadeItems />
           <Select.ScrollUpArrow className={cn(scrollArrow, "top-0")}>
             <ChevronUp aria-hidden className="size-4" />
           </Select.ScrollUpArrow>
@@ -108,7 +110,7 @@ export function Item({
         {children}
       </Select.ItemText>
       <Select.ItemIndicator>
-        <Check aria-hidden className="size-4" />
+        <Check aria-hidden className="size-4 text-primary-text" />
       </Select.ItemIndicator>
     </Select.Item>
   );

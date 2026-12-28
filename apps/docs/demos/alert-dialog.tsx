@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
 import { AlertDialog, Button } from "szym-ui";
 
 export default function AlertDialogDemo() {
@@ -13,7 +14,9 @@ export default function AlertDialogDemo() {
         </AlertDialog.Description>
         <AlertDialog.Footer>
           <AlertDialog.Cancel>Keep album</AlertDialog.Cancel>
-          <AlertDialog.Action variant="destructive">Delete album</AlertDialog.Action>
+          <AlertDialog.Action variant="destructive">
+            <Trash2 aria-hidden className="size-4" /> Delete album
+          </AlertDialog.Action>
         </AlertDialog.Footer>
       </AlertDialog.Content>
     </AlertDialog.Root>

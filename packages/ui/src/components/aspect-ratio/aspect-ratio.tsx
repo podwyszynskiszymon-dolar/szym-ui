@@ -11,7 +11,7 @@ export function AspectRatio({ ratio = 1, className, style, ...props }: AspectRat
     <div
       {...props}
       style={{ aspectRatio: ratio, ...style }}
-      className={cn("relative w-full overflow-hidden", className)}
+      className={cn("relative w-full overflow-hidden rounded-card", className)}
     />
   );
 }

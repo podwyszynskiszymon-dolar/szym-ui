@@ -20,7 +20,7 @@ export function Item({
     <Radio.Root
       {...props}
       className={mergeClass(
-        `inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-input bg-background transition-[border-width,border-color] hover:border-border-input-hover motion-reduce:transition-none data-checked:border-6 data-checked:border-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 ${focusRing}`,
+        `inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-leaf border border-border-input bg-background transition-[border-width,border-color,scale] duration-300 ease-spring hover:border-border-input-hover active:not-data-disabled:scale-[0.85] motion-reduce:transition-none data-checked:border-6 data-checked:border-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 ${focusRing}`,
         className,
       )}
     />

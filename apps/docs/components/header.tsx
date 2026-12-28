@@ -12,9 +12,9 @@ export function Header() {
       <MobileNav />
       <Link
         href="/"
-        className="flex items-center gap-2.5 rounded-mini text-lg font-semibold tracking-tight outline-offset-4 outline-primary focus-visible:outline-2 lg:w-[210px]"
+        className="flex items-center gap-2.5 rounded-mini text-lg font-semibold tracking-tight outline-offset-4 outline-primary-text focus-visible:outline-2 lg:w-[210px]"
       >
-        <svg aria-hidden viewBox="0 0 20 20" className="size-5 fill-current">
+        <svg aria-hidden viewBox="0 0 20 20" className="size-5 fill-primary-text">
           <rect width="12" height="5.5" x="8" rx="2" />
           <rect width="20" height="5.5" y="7.25" rx="2" opacity=".55" />
           <rect width="12" height="5.5" y="14.5" rx="2" />

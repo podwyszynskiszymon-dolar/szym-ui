@@ -12,7 +12,7 @@ export const Root = /* @__PURE__ */ styled(
 export const Menu = BaseMenu.Root;
 export const Trigger = /* @__PURE__ */ styled(
   BaseMenu.Trigger,
-  "inline-flex h-10 cursor-default select-none items-center rounded-item px-3 text-sm font-medium text-foreground outline-primary hover:bg-muted focus-visible:bg-muted focus-visible:outline-2 data-popup-open:bg-muted data-disabled:opacity-50",
+  "inline-flex h-10 cursor-default select-none items-center rounded-item px-3 text-sm font-medium text-foreground outline-primary-text hover:bg-muted focus-visible:bg-muted focus-visible:outline-2 data-popup-open:bg-muted data-disabled:opacity-50",
   "Menubar.Trigger",
 );
 

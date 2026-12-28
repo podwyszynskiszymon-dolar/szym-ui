@@ -80,7 +80,7 @@ export function Link({ className, variant = "bar", ...props }: LinkProps) {
       className={mergeClass(
         variant === "bar"
           ? cn(bar, "data-active:bg-muted")
-          : "block rounded-input p-3 text-sm outline-primary transition-colors hover:bg-muted focus-visible:outline-2 motion-reduce:transition-none data-active:bg-muted",
+          : "block rounded-input p-3 text-sm outline-primary-text transition-colors hover:bg-muted focus-visible:outline-2 motion-reduce:transition-none data-active:bg-muted",
         className,
       )}
     />

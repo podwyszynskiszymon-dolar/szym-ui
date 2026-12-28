@@ -4,6 +4,7 @@ import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Search } from "lucide-react";
 import { useState, type ComponentProps, type ReactNode } from "react";
+import { Glide } from "../../lib/motion";
 import {
   dialogBackdrop,
   dialogPopup,
@@ -76,11 +77,24 @@ export function Input({ className, ...props }: ComponentProps<typeof Autocomplet
   );
 }
 
-export const List = /* @__PURE__ */ styled(
-  Autocomplete.List,
-  "max-h-80 scroll-py-2 overflow-y-auto overscroll-contain p-2 empty:p-0",
-  "Command.List",
-);
+export function List({ className, children, ...props }: ComponentProps<typeof Autocomplete.List>) {
+  return (
+    <Autocomplete.List
+      {...props}
+      className={mergeClass(
+        "relative isolate max-h-80 scroll-py-2 overflow-y-auto overscroll-contain p-2 data-empty:p-0",
+        className,
+      )}
+    >
+      <Glide match="[data-highlighted]" cascadeItems />
+      {typeof children === "function" ? (
+        <Autocomplete.Collection>{children}</Autocomplete.Collection>
+      ) : (
+        children
+      )}
+    </Autocomplete.List>
+  );
+}
 export const Empty = /* @__PURE__ */ styled(
   Autocomplete.Empty,
   "px-4 py-10 text-center text-sm text-muted-foreground empty:p-0",

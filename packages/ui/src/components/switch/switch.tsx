@@ -12,11 +12,11 @@ export function Switch({ className, ...props }: SwitchProps) {
     <BaseSwitch.Root
       {...props}
       className={mergeClass(
-        `inline-flex h-9 w-15 shrink-0 cursor-pointer items-center rounded-full bg-track px-[3px] shadow-mini-inset transition-colors duration-200 motion-reduce:transition-none data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 ${focusRing}`,
+        `group/switch inline-flex h-9 w-15 shrink-0 cursor-pointer items-center rounded-input bg-track px-[3px] shadow-mini-inset transition-colors duration-200 motion-reduce:transition-none data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 ${focusRing}`,
         className,
       )}
     >
-      <BaseSwitch.Thumb className="block size-[30px] rounded-full bg-thumb shadow-mini transition-transform duration-200 motion-reduce:transition-none data-checked:translate-x-6 data-checked:bg-background" />
+      <BaseSwitch.Thumb className="block size-[30px] rounded-item bg-thumb shadow-mini transition-[translate,width] duration-300 ease-spring group-active/switch:not-data-disabled:w-9 motion-reduce:transition-none data-checked:translate-x-6 group-active/switch:not-data-disabled:data-checked:translate-x-[18px]" />
     </BaseSwitch.Root>
   );
 }

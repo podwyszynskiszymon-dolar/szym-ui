@@ -27,7 +27,7 @@ const components: MDXComponents = {
     <strong {...props} className="font-semibold text-foreground" />
   ),
   a: ({ href = "", children }: ComponentProps<"a">) => (
-    <Link href={href} className="rounded-xs font-medium text-foreground underline decoration-border-input-hover underline-offset-4 outline-primary hover:decoration-foreground focus-visible:outline-2">
+    <Link href={href} className="rounded-mini font-medium text-primary-text underline decoration-primary-text/40 underline-offset-4 outline-primary-text transition-colors hover:decoration-primary-text focus-visible:outline-2">
       {children}
     </Link>
   ),
@@ -47,7 +47,7 @@ const components: MDXComponents = {
   table: (props: ComponentProps<"table">) => (
     // Focusable so keyboard users can scroll wide tables.
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-    <div role="group" aria-label="Table" tabIndex={0} className="my-5 overflow-x-auto rounded-card-sm border border-border shadow-card outline-primary focus-visible:outline-2">
+    <div role="group" aria-label="Table" tabIndex={0} className="my-5 overflow-x-auto rounded-card-sm border border-border shadow-card outline-primary-text focus-visible:outline-2">
       <table {...props} className="w-full border-collapse text-left text-sm" />
     </div>
   ),

@@ -11,7 +11,8 @@ Tokens are CSS variables. Override them after importing the theme:
 :root {
   --primary: #0f5132;
   --primary-foreground: #ffffff;
-  --radius-base: 4px;
+  --radius-base: 10px;
+  --radius-tight: 2px;
 }
 
 .dark {
@@ -19,6 +20,8 @@ Tokens are CSS variables. Override them after importing the theme:
   --primary-foreground: #0d0d0d;
 }
 ```
+
+The default colour is wine red. To change the lead colour of a site, set `--primary` in both themes. Links, highlights and focus outlines are calculated from it.
 
 Set colours in both themes, and check that text stays readable on them.
 
@@ -32,7 +35,9 @@ Set colours in both themes, and check that text stays readable on them.
 | `--foreground-alt` | Longer, softer text |
 | `--muted` | Hover states and quiet surfaces |
 | `--muted-foreground` | Hints and placeholders |
-| `--primary` | Main buttons, checked controls and focus outlines |
+| `--primary` | Main buttons and checked controls. The next two tokens follow it |
+| `--primary-text` | Links, focus outlines and active tabs. Lighter than `--primary` in the dark theme |
+| `--highlight` | Highlighted menu items, pressed toggles and date ranges |
 | `--primary-foreground` | Text on `--primary` |
 | `--accent` | Highlighted surfaces of your own |
 | `--accent-foreground` | Text on `--accent` |
@@ -48,7 +53,14 @@ Set colours in both themes, and check that text stays readable on them.
 
 ### Shape
 
-`--radius-base` sets the corner radius of inputs and buttons. Cards, menu items and small controls are calculated from it, so one change keeps them in proportion.
+Every component has petal corners: the top left and bottom right are round, the other two are tight.
+
+| Token | Used for |
+| --- | --- |
+| `--radius-base` | The two round corners of inputs and buttons |
+| `--radius-tight` | The two tight corners |
+
+Cards, menu items and small controls are calculated from these, so they stay in proportion. For plain, even corners, set both to the same value.
 
 ### In your own markup
 
@@ -60,7 +72,11 @@ Each token is also a Tailwind class:
 </div>
 ```
 
-The extra sizes are `rounded-input`, `rounded-card`, `rounded-card-sm`, `h-input`, `h-input-sm`, `shadow-mini`, `shadow-card` and `shadow-popover`.
+The extra sizes are `rounded-input`, `rounded-item`, `rounded-mini`, `rounded-leaf`, `rounded-card`, `rounded-card-sm`, `h-input`, `h-input-sm`, `shadow-mini`, `shadow-card` and `shadow-popover`.
+
+The kit's `rounded-*` classes set all four corners at once. Tailwind's one-sided versions, such as `rounded-t-card`, don't work with them.
+
+`field-error` styles an error message with a warning icon.
 
 ## Classes
 
@@ -96,4 +112,11 @@ import { cn } from "szym-ui";
 
 ## Motion
 
-Popups fade and scale over 150 to 200 milliseconds. The kit turns its transitions off for people who ask their device for reduced motion.
+- Switches, checkboxes, radio buttons and slider handles spring when used.
+- The highlight glides between tabs, toggles, and the items of menus, selects and command lists.
+- Menus, selects, comboboxes, command menus and dialogs bring their content in one piece at a time.
+- Rating stars pop when picked, and a rejected `PinInput` shakes.
+
+The kit turns all of this off for people who ask their device for reduced motion.
+
+`ease-spring`, `ease-glide`, `animate-pop` and `animate-shake` are available as classes for your own markup. Pair the animations with `motion-reduce:animate-none`.

@@ -5,7 +5,7 @@ import { styled } from "../../lib/utils";
 
 export const Root = /* @__PURE__ */ styled(
   Avatar.Root,
-  "inline-flex size-12 shrink-0 select-none items-center justify-center overflow-hidden rounded-full border border-border bg-muted align-middle text-[17px] font-medium text-muted-foreground",
+  "inline-flex size-12 shrink-0 select-none items-center justify-center overflow-hidden rounded-input border border-border bg-muted align-middle text-[17px] font-medium text-muted-foreground",
   "Avatar.Root",
 );
 export const Image = /* @__PURE__ */ styled(

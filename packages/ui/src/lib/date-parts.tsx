@@ -61,9 +61,9 @@ export function CalendarBody({ months, range }: { months: number; range?: boolea
                 <CalendarCell
                   date={date}
                   className={cn(
-                    "relative mx-auto flex size-10 cursor-pointer items-center justify-center rounded-input border border-transparent text-sm font-medium tabular-nums outline-offset-2 outline-primary data-hovered:border-primary data-focus-visible:z-10 data-focus-visible:outline-2 data-outside-month:hidden data-disabled:cursor-default data-disabled:text-muted-foreground data-disabled:opacity-50 data-unavailable:cursor-default data-unavailable:text-muted-foreground data-unavailable:line-through",
+                    "relative mx-auto flex size-10 cursor-pointer items-center justify-center rounded-input border border-transparent text-sm font-medium tabular-nums outline-offset-2 outline-primary-text data-hovered:border-primary-text data-focus-visible:z-10 data-focus-visible:outline-2 data-outside-month:hidden data-disabled:cursor-default data-disabled:text-muted-foreground data-disabled:opacity-50 data-unavailable:cursor-default data-unavailable:text-muted-foreground data-unavailable:line-through",
                     range
-                      ? "data-selected:w-full data-selected:rounded-none data-selected:bg-muted data-selection-start:rounded-l-input data-selection-start:bg-primary data-selection-start:text-primary-foreground data-selection-end:rounded-r-input data-selection-end:bg-primary data-selection-end:text-primary-foreground"
+                      ? "data-selected:w-full data-selected:rounded-none data-selected:bg-highlight data-selection-start:rounded-[var(--radius-base)_0_0_var(--radius-tight)] data-selection-start:bg-primary data-selection-start:text-primary-foreground data-selection-end:rounded-[0_var(--radius-tight)_var(--radius-base)_0] data-selection-start:data-selection-end:rounded-input data-selection-end:bg-primary data-selection-end:text-primary-foreground"
                       : "data-selected:bg-primary data-selected:text-primary-foreground",
                   )}
                 >
@@ -73,7 +73,7 @@ export function CalendarBody({ months, range }: { months: number; range?: boolea
                       {isToday && (
                         <span
                           aria-hidden
-                          className="absolute bottom-1 size-1 rounded-full bg-current"
+                          className="absolute bottom-1 size-1 rounded-leaf bg-current"
                         />
                       )}
                     </>
@@ -94,8 +94,8 @@ export const calendarBox =
 export const fieldRoot = "group/field flex w-full flex-col gap-1.5";
 export const fieldLabel = "w-fit text-sm font-medium text-foreground";
 export const fieldHint = "text-sm text-muted-foreground";
-export const fieldError = "text-sm text-destructive";
-export const fieldShell = `flex h-input w-full items-center px-3 text-sm tabular-nums outline-offset-2 outline-primary focus-within:border-border-input-hover has-data-focused:outline-2 group-data-invalid/field:border-destructive group-data-disabled/field:cursor-not-allowed group-data-disabled/field:opacity-50 ${fieldBox}`;
+export const fieldError = "field-error";
+export const fieldShell = `flex h-input w-full items-center px-3 text-sm tabular-nums outline-offset-2 outline-primary-text focus-within:border-border-input-hover has-data-focused:outline-2 group-data-invalid/field:border-destructive group-data-disabled/field:cursor-not-allowed group-data-disabled/field:opacity-50 ${fieldBox}`;
 
 /** Editable date or time segments, such as mm / dd / yyyy. */
 export function Segments() {
@@ -104,7 +104,7 @@ export function Segments() {
       {(segment) => (
         <DateSegment
           segment={segment}
-          className="rounded-mini px-1 py-1 caret-transparent outline-none data-focused:bg-muted data-placeholder:text-muted-foreground data-[type=literal]:px-0.5 data-[type=literal]:text-muted-foreground"
+          className="rounded-mini px-1 py-1 caret-transparent outline-none data-focused:bg-highlight data-placeholder:text-muted-foreground data-[type=literal]:px-0.5 data-[type=literal]:text-muted-foreground"
         >
           {/* Node and browsers put different spaces before AM/PM, which breaks hydration. */}
           {({ text }) => text.replace(/[\u00a0\u202f]/g, " ")}

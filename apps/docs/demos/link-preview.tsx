@@ -7,7 +7,7 @@ export default function LinkPreviewDemo() {
     <p className="text-foreground-alt">
       Built on{" "}
       <LinkPreview.Root>
-        <LinkPreview.Trigger href="https://base-ui.com" className="font-medium text-foreground underline">
+        <LinkPreview.Trigger href="https://base-ui.com" className="font-medium text-primary-text underline">
           Base UI
         </LinkPreview.Trigger>
         <LinkPreview.Content>

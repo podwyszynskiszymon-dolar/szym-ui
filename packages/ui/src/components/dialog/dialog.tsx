@@ -3,6 +3,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import type { ComponentProps } from "react";
+import { CascadeChildren } from "../../lib/motion";
 import {
   dialogBackdrop,
   dialogDescription,
@@ -35,9 +36,11 @@ export function Content({
       <Dialog.Backdrop className={dialogBackdrop} />
       <Dialog.Viewport className={dialogViewport}>
         <Dialog.Popup {...props} className={mergeClass(dialogPopup, className)}>
+          <CascadeChildren />
           {children}
           {showClose && (
             <Dialog.Close
+              data-dialog-close=""
               aria-label={closeLabel}
               className={`absolute top-4 right-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-mini text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${focusRing}`}
             >

@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
 import { ContextMenu } from "szym-ui";
 
 export default function ContextMenuDemo() {
@@ -21,7 +22,9 @@ export default function ContextMenuDemo() {
           </ContextMenu.SubContent>
         </ContextMenu.Sub>
         <ContextMenu.Separator />
-        <ContextMenu.Item variant="destructive">Delete</ContextMenu.Item>
+        <ContextMenu.Item variant="destructive">
+          <Trash2 aria-hidden className="size-4" /> Delete
+        </ContextMenu.Item>
       </ContextMenu.Content>
     </ContextMenu.Root>
   );

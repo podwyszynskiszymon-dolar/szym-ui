@@ -120,3 +120,36 @@ describe("ContextMenu", () => {
     expect(screen.getByRole("menuitem", { name: "Copy" })).toBeInTheDocument();
   });
 });
+
+describe("Cascade", () => {
+  const open = async (reduced: boolean) => {
+    const animated: string[] = [];
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ ...original(query), matches: reduced })) as typeof window.matchMedia;
+    Element.prototype.animate = function (this: Element) {
+      animated.push(this.textContent ?? "");
+      return {} as Animation;
+    };
+    try {
+      render(
+        <Dialog.Root defaultOpen>
+          <Dialog.Content>
+            <Dialog.Title>Edit</Dialog.Title>
+            <Dialog.Description>Details</Dialog.Description>
+          </Dialog.Content>
+        </Dialog.Root>,
+      );
+      await screen.findByRole("dialog");
+    } finally {
+      window.matchMedia = original;
+      delete (Element.prototype as Partial<Element>).animate;
+    }
+    return animated;
+  };
+  it("brings dialog content in one by one", async () => {
+    expect(await open(false)).toEqual(["Edit", "Details"]);
+  });
+  it("stays still for reduced motion", async () => {
+    expect(await open(true)).toEqual([]);
+  });
+});

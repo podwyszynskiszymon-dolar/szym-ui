@@ -8,7 +8,7 @@ import { cn, mergeClass, styled } from "../../lib/utils";
 export const Root = PreviewCard.Root;
 export const Trigger = /* @__PURE__ */ styled(
   PreviewCard.Trigger,
-  "rounded-xs underline-offset-4 outline-offset-2 outline-primary hover:underline focus-visible:outline-2",
+  "rounded-mini underline-offset-4 outline-offset-2 outline-primary-text hover:underline focus-visible:outline-2",
   "LinkPreview.Trigger",
 );
 

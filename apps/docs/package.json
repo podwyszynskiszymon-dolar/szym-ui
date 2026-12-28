@@ -27,7 +27,7 @@
     "remark-gfm": "^4.0.1",
     "server-only": "^0.0.1",
     "shiki": "^4.8.2",
-    "szym-ui": "0.1.0",
+    "szym-ui": "0.2.0",
     "tailwindcss": "^4.3.5"
   }
 }

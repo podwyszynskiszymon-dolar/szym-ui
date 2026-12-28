@@ -3,18 +3,27 @@
 import { useState } from "react";
 import { PinInput } from "szym-ui";
 
+const messages = {
+  typing: "Try 123456, or any wrong code",
+  right: "Code accepted",
+  wrong: "That code doesn't match",
+};
+
 export default function PinInputDemo() {
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState<keyof typeof messages>("typing");
   return (
     <div className="flex flex-col items-center gap-3">
       <PinInput
         aria-label="Verification code"
         length={6}
         groupSize={3}
-        onValueChange={() => setDone(false)}
-        onValueComplete={() => setDone(true)}
+        invalid={status === "wrong"}
+        onValueChange={() => setStatus("typing")}
+        onValueComplete={(code) => setStatus(code === "123456" ? "right" : "wrong")}
       />
-      <p className="text-sm text-muted-foreground">{done ? "Code complete" : "Type or paste 6 digits"}</p>
+      <p role="status" className={status === "wrong" ? "field-error" : "text-sm text-muted-foreground"}>
+        {messages[status]}
+      </p>
     </div>
   );
 }

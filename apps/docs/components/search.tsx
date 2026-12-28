@@ -31,7 +31,7 @@ export function Search() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-10 cursor-pointer items-center gap-2.5 rounded-input bg-muted px-2.5 text-sm text-muted-foreground outline-offset-2 outline-primary transition-colors hover:text-foreground focus-visible:outline-2 sm:w-72 sm:px-3.5"
+        className="flex h-10 cursor-pointer items-center gap-2.5 rounded-input bg-muted px-2.5 text-sm text-muted-foreground outline-offset-2 outline-primary-text transition-colors hover:text-foreground focus-visible:outline-2 sm:w-72 sm:px-3.5"
       >
         <SearchIcon aria-hidden className="size-5" />
         <span className="sr-only sm:not-sr-only">Search docs</span>

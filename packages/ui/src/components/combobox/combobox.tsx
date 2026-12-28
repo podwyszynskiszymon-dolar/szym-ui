@@ -3,12 +3,13 @@
 import { Combobox } from "@base-ui/react/combobox";
 import { Check, ChevronsUpDown, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
+import { Glide } from "../../lib/motion";
 import {
   fieldBox,
   groupLabel,
   listItem,
   listSeparator,
-  popup,
+  listPopup,
   positioner,
 } from "../../lib/recipes";
 import { cn, mergeClass, styled } from "../../lib/utils";
@@ -18,11 +19,11 @@ export const Value = Combobox.Value;
 export const Group = Combobox.Group;
 export const Collection = Combobox.Collection;
 
-const group = `flex min-h-input w-full items-center gap-2 px-4 text-sm outline-offset-2 outline-primary has-[input:focus-visible]:outline-2 ${fieldBox}`;
+const group = `flex min-h-input w-full items-center gap-2 px-4 text-sm outline-offset-2 outline-primary-text has-[input:focus-visible]:outline-2 ${fieldBox}`;
 const bareInput =
   "min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground sm:text-sm";
 const iconButton =
-  "inline-flex size-6 cursor-pointer items-center justify-center rounded-mini text-muted-foreground outline-primary hover:text-foreground focus-visible:outline-2";
+  "inline-flex size-6 cursor-pointer items-center justify-center rounded-mini text-muted-foreground outline-primary-text hover:text-foreground focus-visible:outline-2";
 
 export interface InputProps extends ComponentProps<typeof Combobox.Input> {
   /** Shows a button that clears the selection. */
@@ -74,7 +75,7 @@ export function Chip({
     <Combobox.Chip
       {...props}
       className={mergeClass(
-        "flex h-8 items-center gap-1 rounded-mini bg-muted pr-1 pl-2.5 text-sm font-medium outline-primary focus-visible:outline-2",
+        "flex h-8 items-center gap-1 rounded-mini bg-muted pr-1 pl-2.5 text-sm font-medium outline-primary-text focus-visible:outline-2",
         className,
       )}
     >
@@ -99,6 +100,7 @@ export function Content({
   side,
   align = "start",
   sideOffset = 8,
+  children,
   ...props
 }: ContentProps) {
   return (
@@ -113,12 +115,15 @@ export function Content({
           {...props}
           className={mergeClass(
             cn(
-              popup,
-              "max-h-[min(var(--available-height),24rem)] w-(--anchor-width) overflow-y-auto p-1",
+              listPopup,
+              "max-h-[min(var(--available-height),24rem)] w-(--anchor-width)",
             ),
             className,
           )}
-        />
+        >
+          <Glide match="[data-highlighted]" cascadeItems />
+          {children}
+        </Combobox.Popup>
       </Combobox.Positioner>
     </Combobox.Portal>
   );
@@ -135,7 +140,7 @@ export function Item({
     <Combobox.Item {...props} className={mergeClass(listItem, className)}>
       <span className="flex flex-1 items-center gap-2">{children}</span>
       <Combobox.ItemIndicator>
-        <Check aria-hidden className="size-4" />
+        <Check aria-hidden className="size-4 text-primary-text" />
       </Combobox.ItemIndicator>
     </Combobox.Item>
   );

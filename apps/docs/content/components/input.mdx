@@ -10,11 +10,11 @@ import { Input } from "szym-ui";
 
 ## Errors
 
-Set `aria-invalid` to show the error border, and link the message with `aria-describedby`.
+Set `aria-invalid` to show the error border. The `field-error` class adds an icon to the message, so it doesn't rely on colour alone. Connect the two with `aria-describedby`.
 
 ```tsx
 <Input id="email" aria-invalid aria-describedby="email-error" />
-<p id="email-error" className="text-sm text-destructive">
+<p id="email-error" className="field-error">
   Enter an address with an @ sign.
 </p>
 ```

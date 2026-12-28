@@ -2,6 +2,7 @@
 
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import type { ComponentProps } from "react";
+import { CascadeChildren } from "../../lib/motion";
 import {
   buttonVariants,
   dialogBackdrop,
@@ -16,12 +17,15 @@ import { cn, mergeClass, styled } from "../../lib/utils";
 export const Root = AlertDialog.Root;
 export const Trigger = AlertDialog.Trigger;
 
-export function Content({ className, ...props }: ComponentProps<typeof AlertDialog.Popup>) {
+export function Content({ className, children, ...props }: ComponentProps<typeof AlertDialog.Popup>) {
   return (
     <AlertDialog.Portal>
       <AlertDialog.Backdrop className={dialogBackdrop} />
       <AlertDialog.Viewport className={dialogViewport}>
-        <AlertDialog.Popup {...props} className={mergeClass(dialogPopup, className)} />
+        <AlertDialog.Popup {...props} className={mergeClass(dialogPopup, className)}>
+          <CascadeChildren />
+          {children}
+        </AlertDialog.Popup>
       </AlertDialog.Viewport>
     </AlertDialog.Portal>
   );

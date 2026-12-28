@@ -7,6 +7,7 @@ import { expectAccessible } from "./axe";
 describe("cn", () => {
   it("understands the kit's own tokens", () => {
     expect(cn("h-input rounded-input shadow-mini", "h-10 rounded-card shadow-popover")).toBe("h-10 rounded-card shadow-popover");
+    expect(cn("rounded-leaf", "rounded-full")).toBe("rounded-full");
     expect(cn("bg-muted", false, undefined, "bg-accent")).toBe("bg-accent");
   });
 });
