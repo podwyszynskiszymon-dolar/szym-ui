@@ -1,0 +1,32 @@
+For a level such as disk space, use [Meter](/docs/components/meter).
+
+<Demo name="progress" />
+
+## Usage
+
+```tsx
+import { Progress } from "szym-ui";
+
+<Progress label="Uploading photos" value={66} showValue />
+```
+
+## Unknown length
+
+Pass `null` while you can't tell how long the task will take.
+
+```tsx
+<Progress aria-label="Loading" value={null} />
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number \| null` | None | Amount done, or `null` when unknown. |
+| `max` | `number` | `100` | Value that counts as finished. |
+| `label` | `ReactNode` | None | Visible label. Without one, pass `aria-label`. |
+| `showValue` | `boolean` | `false` | Shows the value next to the label. |
+| `indicatorClassName` | `string` | None | Classes for the filled part. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI progress](https://base-ui.com/react/components/progress).

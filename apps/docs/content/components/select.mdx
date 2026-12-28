@@ -1,0 +1,66 @@
+For long lists, use [Combobox](/docs/components/combobox) so people can search.
+
+<Demo name="select" />
+
+## Usage
+
+```tsx
+import { Select } from "szym-ui";
+
+<Select.Root items={items}>
+  <Select.Trigger>
+    <Select.Value placeholder="Choose one" />
+  </Select.Trigger>
+  <Select.Content>
+    <Select.Item value="one">One</Select.Item>
+  </Select.Content>
+</Select.Root>
+```
+
+## Groups
+
+```tsx
+<Select.Content>
+  <Select.Group>
+    <Select.GroupLabel>Europe</Select.GroupLabel>
+    <Select.Item value="pl">Poland</Select.Item>
+    <Select.Item value="cz">Czechia</Select.Item>
+  </Select.Group>
+</Select.Content>
+```
+
+## Props
+
+### Select.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ value, label }[]` | None | Lets the trigger show the label instead of the raw value. |
+| `value` | `string` | None | Selected value, when you control it. |
+| `defaultValue` | `string` | None | Starting selected value. |
+| `onValueChange` | `(value: string) => void` | None | Runs when the value changes. |
+| `multiple` | `boolean` | `false` | Allows several choices. The value becomes an array. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `required` | `boolean` | `false` | Whether a value is needed to submit the form. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+
+### Select.Content
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `alignItemWithTrigger` | `boolean` | `false` | Opens over the trigger, lined up with the selected item. |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | None | Preferred side of the trigger. It flips when there is no room. |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment along that side. |
+| `sideOffset` | `number` | `8` | Gap to the trigger in pixels. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI select](https://base-ui.com/react/components/select).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Enter / Space` | Opens the list, or picks the highlighted option. |
+| `ArrowUp / ArrowDown` | Moves through the options. |
+| `A–Z` | Jumps to a matching option. |
+| `Escape` | Closes the list. |

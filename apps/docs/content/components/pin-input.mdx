@@ -1,0 +1,46 @@
+<Demo name="pin-input" />
+
+## Usage
+
+```tsx
+import { PinInput } from "szym-ui";
+
+<PinInput aria-label="Verification code" length={6} />
+```
+
+## With a visible label
+
+Give both the same `id`.
+
+```tsx
+<Label htmlFor="code">Code from your email</Label>
+<PinInput id="code" />
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `length` | `number` | `6` | Number of cells. |
+| `groupSize` | `number` | None | Adds a dash after every group of this size. |
+| `value` | `string` | None | Code, when you control it. |
+| `defaultValue` | `string` | None | Starting code. |
+| `onValueChange` | `(value: string) => void` | None | Runs when the value changes. |
+| `onValueComplete` | `(value: string) => void` | None | Runs when every cell is filled. |
+| `validationType` | `"numeric" \| "alpha" \| "alphanumeric" \| "none"` | `"numeric"` | Allowed characters. |
+| `mask` | `boolean` | `false` | Hides the typed characters. |
+| `getCellLabel` | `(index, length) => string` | None | Screen reader names for the cells after the first. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI otp field](https://base-ui.com/react/components/otp-field).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `0–9` | Fills the cell and moves on. |
+| `Backspace` | Clears the cell and moves back. |
+| `ArrowLeft / ArrowRight` | Moves between cells. |
+| `Ctrl+V` | Pastes the whole code. |

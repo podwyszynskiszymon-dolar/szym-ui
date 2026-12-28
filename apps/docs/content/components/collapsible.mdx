@@ -1,0 +1,34 @@
+For a stack of sections, use [Accordion](/docs/components/accordion).
+
+<Demo name="collapsible" />
+
+## Usage
+
+```tsx
+import { Collapsible } from "szym-ui";
+
+<Collapsible.Root>
+  <Collapsible.Trigger />
+  <Collapsible.Content />
+</Collapsible.Root>
+```
+
+## Props
+
+### Collapsible.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Open state, when you control it. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Runs when it opens or closes. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI collapsible](https://base-ui.com/react/components/collapsible).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Enter / Space` | Shows or hides the content. |

@@ -1,0 +1,40 @@
+<Demo name="time-field" />
+
+## Usage
+
+```tsx
+import { TimeField } from "szym-ui";
+
+<TimeField label="Reminder" />
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `TimeValue \| null` | None | Selected time, when you control it. |
+| `defaultValue` | `TimeValue \| null` | None | Starting selected time. |
+| `onValueChange` | `(value: TimeValue \| null) => void` | None | Runs when the value changes. |
+| `label` | `ReactNode` | None | Visible label. Without one, pass `aria-label`. |
+| `description` | `ReactNode` | None | Help text below the field. |
+| `errorMessage` | `ReactNode` | None | Text shown when the field is invalid. |
+| `granularity` | `"hour" \| "minute" \| "second"` | `"minute"` | Smallest editable part. |
+| `hourCycle` | `12 \| 24` | None | Overrides the clock format set by the language. |
+| `minValue` | `TimeValue` | None | Earliest allowed time. |
+| `maxValue` | `TimeValue` | None | Latest allowed time. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `required` | `boolean` | `false` | Whether a value is needed to submit the form. |
+| `invalid` | `boolean` | `false` | Marks the field as wrong and shows `errorMessage`. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+It also accepts most props listed for [React Aria TimeField](https://react-aria.adobe.com/TimeField). `isDisabled`, `isRequired`, `isInvalid`, `isReadOnly` and `onChange` are named `disabled`, `required`, `invalid`, `readOnly` and `onValueChange` here.
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `ArrowUp / ArrowDown` | Raises or lowers the focused segment. |
+| `ArrowLeft / ArrowRight` | Moves between segments. |
+| `0–9` | Types into the segment, then moves on. |
+| `Backspace` | Clears the segment. |

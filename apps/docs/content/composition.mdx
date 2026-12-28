@@ -1,0 +1,58 @@
+Small components, such as `Button` and `Switch`, are a single element. Larger ones are made of parts that you arrange yourself.
+
+```tsx
+<Popover.Root>
+  <Popover.Trigger>Open</Popover.Trigger>
+  <Popover.Content>Hello</Popover.Content>
+</Popover.Root>
+```
+
+`Content` parts include the portal, the positioning and the backdrop, so you don't add those separately.
+
+## Changing the element
+
+`render` swaps the element a part renders, while keeping its behaviour. Use it to turn a trigger into a kit button:
+
+```tsx
+<Dialog.Trigger render={<Button variant="outline">Edit</Button>} />
+```
+
+It works with your router's link too:
+
+```tsx
+<DropdownMenu.LinkItem render={<Link href="/settings">Settings</Link>} />
+```
+
+A component passed to `render` must accept a `ref` and spread its props onto its element. `Button` and the other single-element components do.
+
+The date and time components don't have a `render` prop.
+
+## Controlled and uncontrolled
+
+Leave a component alone and it keeps its own state. Use the `default` props to set where it starts:
+
+```tsx
+<Switch defaultChecked />
+```
+
+Pass the value and a change handler when your code needs to know or decide:
+
+```tsx
+const [checked, setChecked] = useState(false);
+
+<Switch checked={checked} onCheckedChange={setChecked} />;
+```
+
+## Refs
+
+Pass `ref` like any other prop:
+
+```tsx
+const input = useRef<HTMLInputElement>(null);
+
+<Input ref={input} />;
+```
+
+## Server components
+
+You can use the parts directly in a server component. Anything with an event handler or state needs `"use client"` at the top of its file, as usual in Next.js.

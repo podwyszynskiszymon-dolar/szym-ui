@@ -1,0 +1,50 @@
+<Demo name="accordion" />
+
+## Usage
+
+```tsx
+import { Accordion } from "szym-ui";
+
+<Accordion.Root>
+  <Accordion.Item value="one">
+    <Accordion.Trigger />
+    <Accordion.Content />
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+## Several open at once
+
+Set `multiple` on the root. The value is always an array, even when one item can be open.
+
+```tsx
+<Accordion.Root multiple defaultValue={["shipping", "returns"]}>
+```
+
+## Props
+
+### Accordion.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string[]` | None | Open items, when you control it. |
+| `defaultValue` | `string[]` | None | Starting open items. |
+| `onValueChange` | `(value: string[]) => void` | None | Runs when the value changes. |
+| `multiple` | `boolean` | `false` | Allows several open items. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+
+### Accordion.Trigger
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Heading level around the button. Match your page outline. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI accordion](https://base-ui.com/react/components/accordion).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Enter / Space` | Opens or closes the focused item. |
+| `Tab` | Moves to the next trigger. |

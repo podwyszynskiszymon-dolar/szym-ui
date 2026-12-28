@@ -1,0 +1,57 @@
+<Demo name="tabs" />
+
+## Usage
+
+```tsx
+import { Tabs } from "szym-ui";
+
+<Tabs.Root defaultValue="one">
+  <Tabs.List>
+    <Tabs.Trigger value="one" />
+  </Tabs.List>
+  <Tabs.Content value="one" />
+</Tabs.Root>
+```
+
+## Vertical
+
+```tsx
+<Tabs.Root orientation="vertical" defaultValue="one">
+```
+
+## Props
+
+### Tabs.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | None | Active tab, when you control it. |
+| `defaultValue` | `string` | None | Starting active tab. |
+| `onValueChange` | `(value: string) => void` | None | Runs when the value changes. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the tab list. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+### Tabs.List
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `activateOnFocus` | `boolean` | `false` | Switches panels as arrow keys move, without Enter. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+### Tabs.Trigger
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | None | Matches the `value` of a panel. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI tabs](https://base-ui.com/react/components/tabs).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `ArrowLeft / ArrowRight` | Moves between tabs. |
+| `Enter / Space` | Shows the focused tab. |
+| `Home / End` | Jumps to the first or last tab. |

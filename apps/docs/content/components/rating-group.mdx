@@ -1,0 +1,37 @@
+<Demo name="rating-group" />
+
+## Usage
+
+```tsx
+import { RatingGroup } from "szym-ui";
+
+<RatingGroup aria-label="Rate this print" />
+```
+
+## Showing a score
+
+```tsx
+<RatingGroup aria-label="Average rating: 4 of 5" value={4} readOnly />
+```
+
+The star colour comes from the `--rating` token.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number` | None | Rating, when you control it. |
+| `defaultValue` | `number` | None | Starting rating. |
+| `onValueChange` | `(value: number) => void` | None | Runs when the value changes. |
+| `max` | `number` | `5` | Number of stars. |
+| `readOnly` | `boolean` | `false` | Shows a rating without letting people change it. |
+| `getItemLabel` | `(value, max) => string` | None | Screen reader name for each star. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Arrow keys` | Raise or lower the rating. |

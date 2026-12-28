@@ -1,0 +1,21 @@
+<Demo name="label" />
+
+## Usage
+
+```tsx
+import { Input, Label } from "szym-ui";
+
+<Label htmlFor="site-name">Site name</Label>
+<Input id="site-name" />
+```
+
+## Two ways to connect it
+
+Point `htmlFor` at the control's `id`, or put the control inside the label. Either way, clicking the text focuses or toggles the control.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `htmlFor` | `string` | None | The `id` of the control it names. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |

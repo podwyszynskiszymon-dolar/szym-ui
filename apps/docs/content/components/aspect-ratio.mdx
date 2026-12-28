@@ -1,0 +1,18 @@
+<Demo name="aspect-ratio" />
+
+## Usage
+
+```tsx
+import { AspectRatio } from "szym-ui";
+
+<AspectRatio ratio={16 / 9}>
+  <img src="/photo.jpg" alt="" className="size-full object-cover" />
+</AspectRatio>
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `ratio` | `number` | `1` | Width divided by height. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |

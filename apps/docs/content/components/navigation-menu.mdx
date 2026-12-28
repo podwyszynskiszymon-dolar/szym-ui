@@ -1,0 +1,62 @@
+<Demo name="navigation-menu" />
+
+## Usage
+
+```tsx
+import { NavigationMenu } from "szym-ui";
+
+<NavigationMenu.Root>
+  <NavigationMenu.List>
+    <NavigationMenu.Item>
+      <NavigationMenu.Trigger />
+      <NavigationMenu.Content>
+        <NavigationMenu.Link variant="card" />
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+    <NavigationMenu.Item>
+      <NavigationMenu.Link />
+    </NavigationMenu.Item>
+  </NavigationMenu.List>
+</NavigationMenu.Root>
+```
+
+## With Next.js links
+
+Pass your router's link through `render`.
+
+```tsx
+import Link from "next/link";
+
+<NavigationMenu.Link render={<Link href="/contact">Contact</Link>} />;
+```
+
+## Props
+
+### NavigationMenu.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `any` | None | Open item, when you control it. |
+| `onValueChange` | `(value) => void` | None | Runs when another item opens. |
+| `delay` | `number` | `50` | Milliseconds before a panel opens on hover. |
+| `closeDelay` | `number` | `50` | Milliseconds before it closes. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+### NavigationMenu.Link
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | None | Link address. |
+| `variant` | `"bar" \| "card"` | `"bar"` | `bar` matches the triggers. `card` is for links inside a panel. |
+| `active` | `boolean` | `false` | Marks the current page. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI navigation menu](https://base-ui.com/react/components/navigation-menu).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Enter / Space` | Opens the focused panel. |
+| `ArrowLeft / ArrowRight` | Moves along the bar. |
+| `Escape` | Closes the panel. |

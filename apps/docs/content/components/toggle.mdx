@@ -1,0 +1,27 @@
+<Demo name="toggle" />
+
+## Usage
+
+```tsx
+import { Toggle } from "szym-ui";
+
+<Toggle aria-label="Bold">B</Toggle>
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `pressed` | `boolean` | None | Pressed state, when you control it. |
+| `defaultPressed` | `boolean` | `false` | Whether it starts pressed. |
+| `onPressedChange` | `(pressed: boolean) => void` | None | Runs when it is toggled. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI toggle](https://base-ui.com/react/components/toggle).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Enter / Space` | Toggles the button. |

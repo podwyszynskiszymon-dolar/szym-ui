@@ -1,0 +1,72 @@
+You need React 19 and Tailwind CSS 4 in your project.
+
+## Install
+
+1. Download `szym-ui-0.1.0.tgz` from the [latest release](https://github.com/podwyszynskiszymon-dolar/szym-ui/releases/latest).
+2. Put it in your website's folder, for example in `vendor/`.
+3. Install it from there:
+
+```bash
+npm install ./vendor/szym-ui-0.1.0.tgz
+```
+
+Commit the file with your website, so installs keep working on other machines and on your host.
+
+## Add the styles
+
+Import the theme after Tailwind in your main CSS file:
+
+```css
+@import "tailwindcss";
+@import "szym-ui/theme.css";
+```
+
+The theme also tells Tailwind to scan the kit's files, so there is nothing else to configure.
+
+Then keep popups above the rest of the page by giving the element around your app its own stacking context:
+
+```css
+body {
+  isolation: isolate;
+  background: var(--background);
+  color: var(--foreground);
+}
+```
+
+## Use a component
+
+```tsx
+import { Button, Dialog } from "szym-ui";
+
+export default function Page() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger render={<Button>Contact me</Button>} />
+      <Dialog.Content>
+        <Dialog.Title>Contact me</Dialog.Title>
+        <Dialog.Description>I reply within two days.</Dialog.Description>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+## Fonts
+
+The kit uses whatever font your site sets. These docs use Inter:
+
+```bash
+npm install @fontsource-variable/inter
+```
+
+```css
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+```
+
+## Update
+
+Download the newer release file, replace the old one and run the install command with the new file name. The [changelog](https://github.com/podwyszynskiszymon-dolar/szym-ui/blob/main/CHANGELOG.md) lists what changed.

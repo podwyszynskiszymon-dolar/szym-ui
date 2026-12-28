@@ -1,0 +1,33 @@
+A switch takes effect immediately. If the change waits for a Save button, use [Checkbox](/docs/components/checkbox).
+
+<Demo name="switch" />
+
+## Usage
+
+```tsx
+import { Label, Switch } from "szym-ui";
+
+<Label>
+  <Switch />
+  Show my email
+</Label>
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | None | On state, when you control it. |
+| `defaultChecked` | `boolean` | `false` | Whether it starts on. |
+| `onCheckedChange` | `(checked: boolean) => void` | None | Runs when it is toggled. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI switch](https://base-ui.com/react/components/switch).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Space / Enter` | Toggles the switch. |

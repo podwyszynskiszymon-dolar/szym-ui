@@ -1,0 +1,55 @@
+<Demo name="dropdown-menu" />
+
+## Usage
+
+```tsx
+import { DropdownMenu } from "szym-ui";
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger />
+  <DropdownMenu.Content>
+    <DropdownMenu.Item />
+    <DropdownMenu.Separator />
+  </DropdownMenu.Content>
+</DropdownMenu.Root>
+```
+
+## Items
+
+- `Item` runs an action through `onClick`. Set `variant="destructive"` for deletions.
+- `LinkItem` is a real link. Pass `href`.
+- `CheckboxItem` takes `checked` and `onCheckedChange`.
+- `RadioGroup` and `RadioItem` pick one value.
+- `Sub`, `SubTrigger` and `SubContent` nest a menu.
+- `Shortcut` shows a hint only. It doesn't listen for the key.
+
+## Props
+
+### DropdownMenu.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Open state, when you control it. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Runs when it opens or closes. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+
+### DropdownMenu.Content
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | None | Preferred side of the trigger. It flips when there is no room. |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment along that side. |
+| `sideOffset` | `number` | `8` | Gap to the trigger in pixels. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI menu](https://base-ui.com/react/components/menu).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Enter / Space` | Opens the menu, or runs the focused item. |
+| `ArrowUp / ArrowDown` | Moves between items. |
+| `ArrowRight / ArrowLeft` | Opens or closes a submenu. |
+| `Escape` | Closes the menu. |

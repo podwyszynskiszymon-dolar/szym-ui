@@ -1,0 +1,39 @@
+<Demo name="checkbox" />
+
+## Usage
+
+```tsx
+import { Checkbox, Label } from "szym-ui";
+
+<Label>
+  <Checkbox />
+  Accept the terms
+</Label>
+```
+
+## Mixed state
+
+Use `indeterminate` for a parent checkbox when only some of its children are on.
+
+<Demo name="checkbox-mixed" />
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | None | Checked state, when you control it. |
+| `defaultChecked` | `boolean` | `false` | Whether it starts checked. |
+| `onCheckedChange` | `(checked: boolean) => void` | None | Runs when it is toggled. |
+| `indeterminate` | `boolean` | `false` | Shows the mixed state. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `required` | `boolean` | `false` | Whether a value is needed to submit the form. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI checkbox](https://base-ui.com/react/components/checkbox).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Space` | Toggles the checkbox. |

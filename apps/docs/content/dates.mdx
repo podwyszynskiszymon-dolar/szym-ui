@@ -1,0 +1,74 @@
+JavaScript's `Date` always includes a time and a time zone, which causes off-by-one-day bugs for things like birthdays. The date components use dedicated types instead, from Adobe's [Internationalized Date](https://react-aria.adobe.com/internationalized/date) library. The common ones are exported from the kit.
+
+| Type | Holds | Example |
+| --- | --- | --- |
+| `CalendarDate` | A day | `parseDate("2026-05-10")` |
+| `CalendarDateTime` | A day and time | `parseDateTime("2026-05-10T14:30")` |
+| `Time` | A time of day | `parseTime("14:30")` |
+
+## Reading and saving
+
+Convert to text with `toString()`, which gives the ISO format that databases expect.
+
+```tsx
+import { DatePicker, parseDate, type DateValue } from "szym-ui";
+
+const [day, setDay] = useState<DateValue | null>(parseDate("2026-05-10"));
+
+<DatePicker label="Day" value={day} onValueChange={setDay} />;
+
+day?.toString(); // "2026-05-10"
+```
+
+When you need a JavaScript `Date`, say which time zone you mean:
+
+```tsx
+import { getLocalTimeZone } from "szym-ui";
+
+day.toDate(getLocalTimeZone());
+```
+
+## Limits
+
+Dates can be added to and compared:
+
+```tsx
+import { getLocalTimeZone, isWeekend, today } from "szym-ui";
+
+const now = today(getLocalTimeZone());
+
+<DatePicker
+  label="Delivery"
+  minValue={now}
+  maxValue={now.add({ months: 3 })}
+  isDateUnavailable={(date) => isWeekend(date, "pl-PL")}
+/>;
+```
+
+## Language
+
+Month names, date order, the first day of the week and the clock format follow the visitor's browser. To fix one language for the site, wrap it:
+
+```tsx
+import { I18nProvider } from "szym-ui";
+
+<I18nProvider locale="pl-PL">
+  <DatePicker label="Data wizyty" calendarLabel="Wybierz datę" />
+</I18nProvider>;
+```
+
+## Prerendered pages
+
+A calendar marks today and opens on the current month. If a page is built ahead of time, that day can be out of date by the time someone visits, and React reports a mismatch. Render a visible `Calendar` or `RangeCalendar` only in the browser on such pages:
+
+```tsx
+"use client";
+
+import dynamic from "next/dynamic";
+
+const Calendar = dynamic(() => import("szym-ui").then((kit) => kit.Calendar), {
+  ssr: false,
+});
+```
+
+Date Picker and Date Range Picker don't need this, because their calendar only appears after a click.

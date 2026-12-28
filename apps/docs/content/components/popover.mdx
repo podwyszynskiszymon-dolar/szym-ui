@@ -1,0 +1,46 @@
+<Demo name="popover" />
+
+## Usage
+
+```tsx
+import { Popover } from "szym-ui";
+
+<Popover.Root>
+  <Popover.Trigger />
+  <Popover.Content>
+    <Popover.Title />
+    <Popover.Description />
+    <Popover.Close />
+  </Popover.Content>
+</Popover.Root>
+```
+
+## Props
+
+### Popover.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Open state, when you control it. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Runs when it opens or closes. |
+| `modal` | `boolean \| "trap-focus"` | `false` | Whether the page behind is blocked. |
+
+### Popover.Content
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | None | Preferred side of the trigger. It flips when there is no room. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along that side. |
+| `sideOffset` | `number` | `8` | Gap to the trigger in pixels. |
+| `anchor` | `Element \| RefObject` | None | Positions against another element. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI popover](https://base-ui.com/react/components/popover).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Enter / Space` | Opens the popover from its trigger. |
+| `Escape` | Closes it and returns focus to the trigger. |

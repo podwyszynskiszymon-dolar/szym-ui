@@ -1,0 +1,34 @@
+<Demo name="input" />
+
+## Usage
+
+```tsx
+import { Input } from "szym-ui";
+
+<Input type="email" placeholder="ada@example.com" />
+```
+
+## Errors
+
+Set `aria-invalid` to show the error border, and link the message with `aria-describedby`.
+
+```tsx
+<Input id="email" aria-invalid aria-describedby="email-error" />
+<p id="email-error" className="text-sm text-destructive">
+  Enter an address with an @ sign.
+</p>
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | None | Text, when you control it. |
+| `defaultValue` | `string` | None | Starting text. |
+| `onValueChange` | `(value: string) => void` | None | Runs when the value changes. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+Every standard `<input>` attribute works as well.
+
+The parts also accept the props listed for [Base UI input](https://base-ui.com/react/components/input).

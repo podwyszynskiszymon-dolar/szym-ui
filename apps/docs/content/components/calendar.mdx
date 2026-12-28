@@ -1,0 +1,39 @@
+<Demo name="calendar" />
+
+## Usage
+
+```tsx
+import { Calendar } from "szym-ui";
+
+<Calendar aria-label="Appointment date" />
+```
+
+## Several months and blocked days
+
+<Demo name="calendar-months" />
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `DateValue \| null` | None | Selected date, when you control it. |
+| `defaultValue` | `DateValue \| null` | None | Starting selected date. |
+| `onValueChange` | `(value: DateValue \| null) => void` | None | Runs when the value changes. |
+| `numberOfMonths` | `number` | `1` | Months shown side by side. |
+| `minValue` | `DateValue` | None | Earliest allowed date. |
+| `maxValue` | `DateValue` | None | Latest allowed date. |
+| `isDateUnavailable` | `(date: DateValue) => boolean` | None | Blocks single days. |
+| `firstDayOfWeek` | `"sun" \| "mon" \| …` | None | Overrides the first day set by the language. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+It also accepts most props listed for [React Aria Calendar](https://react-aria.adobe.com/Calendar). `isDisabled`, `isRequired`, `isInvalid`, `isReadOnly` and `onChange` are named `disabled`, `required`, `invalid`, `readOnly` and `onValueChange` here.
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Arrow keys` | Move by one day or week. |
+| `PageUp / PageDown` | Move by one month. |
+| `Home / End` | Jump to the start or end of the week. |
+| `Enter` | Picks the focused day. |

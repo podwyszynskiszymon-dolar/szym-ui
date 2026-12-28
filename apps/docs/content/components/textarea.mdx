@@ -1,0 +1,24 @@
+<Demo name="textarea" />
+
+## Usage
+
+```tsx
+import { Textarea } from "szym-ui";
+
+<Textarea placeholder="Tell me about your project" />
+```
+
+## Height
+
+It grows with its content in browsers that support `field-sizing`, and stays at its minimum height with a scrollbar in others. Set limits with classes such as `min-h-40` and `max-h-96`.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | None | Text, when you control it. |
+| `onChange` | `(event) => void` | None | Runs as someone types. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+Every standard `<textarea>` attribute works as well.

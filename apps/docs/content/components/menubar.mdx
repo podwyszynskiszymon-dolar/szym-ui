@@ -1,0 +1,58 @@
+Menubars suit apps such as editors. For website navigation, use [Navigation Menu](/docs/components/navigation-menu).
+
+<Demo name="menubar" />
+
+## Usage
+
+```tsx
+import { Menubar } from "szym-ui";
+
+<Menubar.Root>
+  <Menubar.Menu>
+    <Menubar.Trigger />
+    <Menubar.Content>
+      <Menubar.Item />
+    </Menubar.Content>
+  </Menubar.Menu>
+</Menubar.Root>
+```
+
+## Items
+
+- `Item` runs an action through `onClick`. Set `variant="destructive"` for deletions.
+- `LinkItem` is a real link. Pass `href`.
+- `CheckboxItem` takes `checked` and `onCheckedChange`.
+- `RadioGroup` and `RadioItem` pick one value.
+- `Sub`, `SubTrigger` and `SubContent` nest a menu.
+- `Shortcut` shows a hint only. It doesn't listen for the key.
+
+## Props
+
+### Menubar.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `loopFocus` | `boolean` | `true` | Whether arrow keys wrap at the ends. |
+| `modal` | `boolean` | `true` | Whether the page is blocked while a menu is open. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+### Menubar.Content
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | None | Preferred side of the trigger. It flips when there is no room. |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment along that side. |
+| `sideOffset` | `number` | `8` | Gap to the trigger in pixels. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI menubar](https://base-ui.com/react/components/menubar).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `ArrowLeft / ArrowRight` | Moves between menus. |
+| `Enter / Space` | Opens the menu, or runs the focused item. |
+| `ArrowUp / ArrowDown` | Moves between items. |
+| `Escape` | Closes the menu. |

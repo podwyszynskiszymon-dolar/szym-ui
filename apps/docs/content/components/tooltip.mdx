@@ -1,0 +1,56 @@
+Touch users can't open tooltips. Give icon buttons an `aria-label`, and put anything essential on the page.
+
+<Demo name="tooltip" />
+
+## Usage
+
+```tsx
+import { Tooltip } from "szym-ui";
+
+<Tooltip.Provider>
+  <Tooltip.Root>
+    <Tooltip.Trigger />
+    <Tooltip.Content />
+  </Tooltip.Root>
+</Tooltip.Provider>
+```
+
+## One provider
+
+Put a single `Tooltip.Provider` near the top of your app. Once one tooltip is open, its neighbours then open without a delay.
+
+## Props
+
+### Tooltip.Provider
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `delay` | `number` | `600` | Milliseconds before a tooltip opens. |
+| `closeDelay` | `number` | `0` | Milliseconds before it closes. |
+| `timeout` | `number` | `400` | How long the no-delay window lasts. |
+
+### Tooltip.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Open state, when you control it. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Runs when it opens or closes. |
+
+### Tooltip.Content
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | None | Preferred side of the trigger. It flips when there is no room. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along that side. |
+| `sideOffset` | `number` | `8` | Gap to the trigger in pixels. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI tooltip](https://base-ui.com/react/components/tooltip).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Tab` | Focusing the trigger opens the tooltip. |
+| `Escape` | Closes it. |

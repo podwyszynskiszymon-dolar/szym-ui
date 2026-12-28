@@ -1,0 +1,100 @@
+/* szym-ui theme. Import after Tailwind:
+ *   @import "tailwindcss";
+ *   @import "szym-ui/theme.css";
+ * Override any variable below in your own CSS to re-theme the kit. */
+
+@source "./**/*.js";
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --background-alt: #ffffff;
+  --foreground: #171717;
+  --foreground-alt: #525252;
+  --muted: #f4f4f5;
+  --muted-foreground: #67676c;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --accent: #e1f3fe;
+  --accent-foreground: #082f49;
+  --destructive: #d91a45;
+  --destructive-foreground: #ffffff;
+  --rating: #f59e0b;
+  --border: #18181b1a;
+  --border-input: #18181b2b;
+  --border-input-hover: #18181b66;
+  --track: #18181b1a;
+  --thumb: #ffffff;
+  --overlay: #000000cc;
+  --shadow-color-mini: 0px 1px 0px 1px #0000000a;
+  --shadow-color-mini-inset: 0px 1px 0px 0px #0000000a inset;
+  --shadow-color-btn: 0px 1px 0px 1px #00000008;
+  --shadow-color-card: 0px 2px 0px 1px #0000000a;
+  --shadow-color-popover: 0px 7px 12px 3px #18181b1a;
+  --radius-base: 9px;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0d0d0d;
+  --background-alt: #141414;
+  --foreground: #f2f2f2;
+  --foreground-alt: #b3b3b3;
+  --muted: #27272a;
+  --muted-foreground: #a0a0a6;
+  --primary: #f5f5f5;
+  --primary-foreground: #0d0d0d;
+  --accent: #cfeafc;
+  --accent-foreground: #082f49;
+  --destructive: #f43e5c;
+  --destructive-foreground: #0d0d0d;
+  --rating: #fdffa4;
+  --border: #f5f5f51a;
+  --border-input: #f5f5f52b;
+  --border-input-hover: #f5f5f566;
+  --track: #f5f5f526;
+  --thumb: #ffffff;
+  --shadow-color-mini: 0px 1px 0px 1px #0000004d;
+  --shadow-color-mini-inset: 0px 1px 0px 0px #00000080 inset;
+  --shadow-color-btn: 0px 1px 0px 1px #00000033;
+  --shadow-color-card: 0px 2px 0px 1px #00000066;
+  --shadow-color-popover: 0px 7px 12px 3px #0000004d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
+  --color-foreground: var(--foreground);
+  --color-foreground-alt: var(--foreground-alt);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-rating: var(--rating);
+  --color-border: var(--border);
+  --color-border-input: var(--border-input);
+  --color-border-input-hover: var(--border-input-hover);
+  --color-track: var(--track);
+  --color-thumb: var(--thumb);
+  --color-overlay: var(--overlay);
+
+  --shadow-mini: var(--shadow-color-mini);
+  --shadow-mini-inset: var(--shadow-color-mini-inset);
+  --shadow-btn: var(--shadow-color-btn);
+  --shadow-card: var(--shadow-color-card);
+  --shadow-popover: var(--shadow-color-popover);
+
+  --radius-input: var(--radius-base);
+  --radius-item: calc(var(--radius-base) - 2px);
+  --radius-mini: calc(var(--radius-base) - 4px);
+  --radius-card-sm: calc(var(--radius-base) + 1px);
+  --radius-card: calc(var(--radius-base) + 7px);
+
+  --spacing-input: 3rem;
+  --spacing-input-sm: 2.5rem;
+}

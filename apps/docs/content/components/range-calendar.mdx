@@ -1,0 +1,36 @@
+<Demo name="range-calendar" />
+
+## Usage
+
+```tsx
+import { RangeCalendar } from "szym-ui";
+
+<RangeCalendar aria-label="Holiday dates" />
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `{ start, end } \| null` | None | Selected range, when you control it. |
+| `defaultValue` | `{ start, end } \| null` | None | Starting selected range. |
+| `onValueChange` | `(value: { start, end } \| null) => void` | None | Runs when the value changes. |
+| `numberOfMonths` | `number` | `1` | Months shown side by side. |
+| `minValue` | `DateValue` | None | Earliest allowed date. |
+| `maxValue` | `DateValue` | None | Latest allowed date. |
+| `isDateUnavailable` | `(date: DateValue) => boolean` | None | Blocks single days. |
+| `allowsNonContiguousRanges` | `boolean` | `false` | Allows a range to span blocked days. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+It also accepts most props listed for [React Aria RangeCalendar](https://react-aria.adobe.com/RangeCalendar). `isDisabled`, `isRequired`, `isInvalid`, `isReadOnly` and `onChange` are named `disabled`, `required`, `invalid`, `readOnly` and `onValueChange` here.
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Arrow keys` | Move by one day or week. |
+| `PageUp / PageDown` | Move by one month. |
+| `Home / End` | Jump to the start or end of the week. |
+| `Enter` | Sets the start, then the end. |
+| `Escape` | Cancels a half-made choice. |

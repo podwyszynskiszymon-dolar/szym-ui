@@ -1,0 +1,47 @@
+For more than about six options, use [Select](/docs/components/select).
+
+<Demo name="radio-group" />
+
+## Usage
+
+```tsx
+import { Label, RadioGroup } from "szym-ui";
+
+<RadioGroup.Root aria-label="Print size">
+  <Label>
+    <RadioGroup.Item value="a4" />
+    A4
+  </Label>
+</RadioGroup.Root>
+```
+
+## Props
+
+### RadioGroup.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | None | Selected value, when you control it. |
+| `defaultValue` | `string` | None | Starting selected value. |
+| `onValueChange` | `(value: string) => void` | None | Runs when the value changes. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `required` | `boolean` | `false` | Whether a value is needed to submit the form. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+### RadioGroup.Item
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string` | None | Value picked by this option. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI radio](https://base-ui.com/react/components/radio).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Arrow keys` | Pick the next or previous option. |
+| `Tab` | Enters or leaves the group. |

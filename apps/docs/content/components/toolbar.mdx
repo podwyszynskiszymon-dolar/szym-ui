@@ -1,0 +1,58 @@
+<Demo name="toolbar" />
+
+## Usage
+
+```tsx
+import { Toolbar } from "szym-ui";
+
+<Toolbar.Root>
+  <Toolbar.ToggleGroup>
+    <Toolbar.ToggleItem value="bold" />
+  </Toolbar.ToggleGroup>
+  <Toolbar.Separator />
+  <Toolbar.Button />
+  <Toolbar.Link />
+</Toolbar.Root>
+```
+
+## Adding a menu
+
+Wrap the trigger in `Toolbar.Button` so arrow keys can reach it.
+
+```tsx
+<DropdownMenu.Root>
+  <Toolbar.Button render={<DropdownMenu.Trigger />}>More</Toolbar.Button>
+  <DropdownMenu.Content>
+    <DropdownMenu.Item>Clear formatting</DropdownMenu.Item>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>
+```
+
+## Props
+
+### Toolbar.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the toolbar. |
+| `loopFocus` | `boolean` | `true` | Whether arrow keys wrap at the ends. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+### Toolbar.ToggleGroup
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string[]` | None | Pressed items, when you control it. |
+| `defaultValue` | `string[]` | None | Starting pressed items. |
+| `onValueChange` | `(value: string[]) => void` | None | Runs when the value changes. |
+| `multiple` | `boolean` | `false` | Allows several pressed items. |
+
+The parts also accept the props listed for [Base UI toolbar](https://base-ui.com/react/components/toolbar).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Tab` | Enters or leaves the toolbar. |
+| `Arrow keys` | Move between controls. |

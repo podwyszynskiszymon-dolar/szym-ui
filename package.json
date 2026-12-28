@@ -1,0 +1,27 @@
+{
+  "name": "szym-ui-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "npm run build -w szym-ui && npm run dev -w docs",
+    "dev:ui": "npm run dev -w szym-ui",
+    "build": "npm run build -w szym-ui && npm run build -w docs",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "npm run typecheck -w szym-ui && npm run typecheck -w docs",
+    "test": "npm run test -w szym-ui"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2"
+  }
+}

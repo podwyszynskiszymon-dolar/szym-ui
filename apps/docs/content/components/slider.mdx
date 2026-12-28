@@ -1,0 +1,42 @@
+<Demo name="slider" />
+
+## Usage
+
+```tsx
+import { Slider } from "szym-ui";
+
+<Slider aria-label="Volume" defaultValue={50} />
+```
+
+## Range
+
+Pass two values, and name each thumb with `thumbLabels`.
+
+<Demo name="slider-range" />
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number \| number[]` | None | Selected value, when you control it. |
+| `defaultValue` | `number \| number[]` | None | Starting selected value. |
+| `onValueChange` | `(value: number \| number[]) => void` | None | Runs when the value changes. |
+| `onValueCommitted` | `(value) => void` | None | Runs once dragging stops. |
+| `min` | `number` | `0` | Lowest value. |
+| `max` | `number` | `100` | Highest value. |
+| `step` | `number` | `1` | Size of one step. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the track. |
+| `thumbLabels` | `string[]` | None | Screen reader name for each thumb. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI slider](https://base-ui.com/react/components/slider).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Arrow keys` | Change the value by one step. |
+| `PageUp / PageDown` | Change it by a larger step. |
+| `Home / End` | Jump to the lowest or highest value. |

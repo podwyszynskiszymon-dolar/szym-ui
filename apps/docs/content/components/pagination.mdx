@@ -1,0 +1,50 @@
+<Demo name="pagination" />
+
+## Usage
+
+```tsx
+import { Pagination } from "szym-ui";
+
+<Pagination count={100} perPage={10} />
+```
+
+## As links
+
+On a website, links let people open pages in new tabs and let search engines find them.
+
+```tsx
+<Pagination
+  count={posts.length}
+  page={currentPage}
+  getPageHref={(page) => `/blog/page/${page}`}
+/>
+```
+
+## In another language
+
+```tsx
+<Pagination
+  count={100}
+  labels={{
+    nav: "Stronicowanie",
+    previous: "Poprzednia strona",
+    next: "Następna strona",
+    page: (page) => `Strona ${page}`,
+  }}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `count` | `number` | None | Total number of items. |
+| `perPage` | `number` | `10` | Items on each page. |
+| `page` | `number` | None | Current page from 1, when you control it. |
+| `defaultPage` | `number` | `1` | Page to start on. |
+| `onPageChange` | `(page: number) => void` | None | Runs when the page changes. |
+| `siblingCount` | `number` | `1` | Pages shown on each side of the current one. |
+| `getPageHref` | `(page: number) => string` | None | Renders links instead of buttons. |
+| `showSummary` | `boolean` | `false` | Shows “Showing 1 – 10 of 100”. |
+| `labels` | `Partial<Labels>` | None | Replaces the built-in English text. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |

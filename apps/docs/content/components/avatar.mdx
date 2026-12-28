@@ -1,0 +1,31 @@
+<Demo name="avatar" />
+
+## Usage
+
+```tsx
+import { Avatar } from "szym-ui";
+
+<Avatar.Root>
+  <Avatar.Image src="/ada.jpg" alt="Ada Nowak" />
+  <Avatar.Fallback>AN</Avatar.Fallback>
+</Avatar.Root>
+```
+
+## Props
+
+### Avatar.Image
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `src` | `string` | None | Picture address. |
+| `alt` | `string` | None | Describes the person. Use an empty string if their name is next to it. |
+| `onLoadingStatusChange` | `(status) => void` | None | Reports `loading`, `loaded` or `error`. |
+
+### Avatar.Fallback
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `delay` | `number` | None | Milliseconds to wait before showing, which avoids a flash on fast connections. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI avatar](https://base-ui.com/react/components/avatar).

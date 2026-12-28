@@ -1,0 +1,27 @@
+Give it a height or maximum height. The scrollbars appear on hover and while scrolling.
+
+<Demo name="scroll-area" />
+
+## Usage
+
+```tsx
+import { ScrollArea } from "szym-ui";
+
+<ScrollArea className="h-56">Long content</ScrollArea>
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | Which scrollbars to show. |
+| `viewportClassName` | `string` | None | Classes for the scrolling element. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI scroll area](https://base-ui.com/react/components/scroll-area).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Arrow keys` | Scroll when the area has focus. |

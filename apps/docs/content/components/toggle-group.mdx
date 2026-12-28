@@ -1,0 +1,39 @@
+<Demo name="toggle-group" />
+
+## Usage
+
+```tsx
+import { ToggleGroup } from "szym-ui";
+
+<ToggleGroup.Root defaultValue={["left"]}>
+  <ToggleGroup.Item value="left" />
+  <ToggleGroup.Item value="right" />
+</ToggleGroup.Root>
+```
+
+## One or several
+
+One item can be active by default. Add `multiple` to allow more. The value is an array in both cases, and clicking the active item clears it.
+
+## Props
+
+### ToggleGroup.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `string[]` | None | Pressed items, when you control it. |
+| `defaultValue` | `string[]` | None | Starting pressed items. |
+| `onValueChange` | `(value: string[]) => void` | None | Runs when the value changes. |
+| `multiple` | `boolean` | `false` | Allows several pressed items. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the group. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI toggle group](https://base-ui.com/react/components/toggle-group).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Arrow keys` | Move between items. |
+| `Enter / Space` | Toggles the focused item. |

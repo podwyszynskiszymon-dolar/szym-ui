@@ -1,0 +1,44 @@
+<Demo name="button" />
+
+## Usage
+
+```tsx
+import { Button } from "szym-ui";
+
+<Button variant="primary" size="md">Save</Button>
+```
+
+## Variants
+
+<Demo name="button-variants" />
+
+## Links
+
+Style a link with `buttonVariants`. It is a plain function, so it also works in server components.
+
+```tsx
+import Link from "next/link";
+import { buttonVariants } from "szym-ui";
+
+<Link href="/shop" className={buttonVariants({ variant: "outline" })}>
+  Visit the shop
+</Link>;
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"primary"` | Visual style. |
+| `size` | `"sm" \| "md" \| "icon"` | `"md"` | Height and padding. Add an `aria-label` to icon buttons. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `render` | `ReactElement` | None | Renders another element or component instead. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI button](https://base-ui.com/react/components/button).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Enter / Space` | Presses the button. |

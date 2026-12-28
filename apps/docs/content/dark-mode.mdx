@@ -1,0 +1,59 @@
+The dark theme applies inside any element with the `dark` class or `data-theme="dark"`. Usually that is the `<html>` element.
+
+```html
+<html class="dark"></html>
+```
+
+## Follow the device
+
+Add this script to the page's `<head>`. It runs before the page is drawn, so there is no flash of the wrong theme.
+
+```html
+<script>
+  const saved = localStorage.getItem("theme");
+  const dark = saved
+    ? saved === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.classList.toggle("dark", dark);
+</script>
+```
+
+In Next.js, add `suppressHydrationWarning` to `<html>`, because the script changes its class before React starts.
+
+## Add a switch
+
+```tsx
+"use client";
+
+import { Button } from "szym-ui";
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="ghost"
+      onClick={() => {
+        const dark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      }}
+    >
+      Switch theme
+    </Button>
+  );
+}
+```
+
+## Dark classes in your own markup
+
+The kit's tokens change with the theme, so you rarely need `dark:` classes. If you want them, tell Tailwind to follow the class:
+
+```css
+@custom-variant dark (&:is(.dark *));
+```
+
+## One dark section
+
+Popups are rendered at the end of the page, outside your section. If only part of a page is dark, add `dark` to the popup as well:
+
+```tsx
+<Popover.Content className="dark">
+```

@@ -1,0 +1,76 @@
+For a short list that needs no search, use [Select](/docs/components/select).
+
+<Demo name="combobox" />
+
+## Usage
+
+```tsx
+import { Combobox } from "szym-ui";
+
+<Combobox.Root items={items}>
+  <Combobox.Input />
+  <Combobox.Content>
+    <Combobox.Empty />
+    <Combobox.List>
+      {(item) => <Combobox.Item key={item} value={item} />}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox.Root>
+```
+
+## Several choices
+
+Set `multiple` and use `ChipsInput` to show the chosen items inside the field.
+
+<Demo name="combobox-multiple" />
+
+## Items as objects
+
+Items shaped `{ value, label }` work without extra setup. For other shapes, pass `itemToStringLabel`.
+
+```tsx
+<Combobox.Root items={people} itemToStringLabel={(person) => person.fullName}>
+```
+
+## Props
+
+### Combobox.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `Item[]` | None | Options to filter. |
+| `value` | `Item \| null` | None | Selected value, when you control it. |
+| `defaultValue` | `Item \| null` | None | Starting selected value. |
+| `onValueChange` | `(value: Item \| null) => void` | None | Runs when the value changes. |
+| `multiple` | `boolean` | `false` | Allows several choices. The value becomes an array. |
+| `onInputValueChange` | `(text: string) => void` | None | Runs as someone types. Use it to load results from a server. |
+| `name` | `string` | None | Field name used when a form is submitted. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+
+### Combobox.Input
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `clearable` | `boolean` | `false` | Shows a button that clears the choice. |
+| `startContent` | `ReactNode` | None | Icon or text before the input. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+### Combobox.Content
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | None | Preferred side of the trigger. It flips when there is no room. |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment along that side. |
+| `sideOffset` | `number` | `8` | Gap to the trigger in pixels. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI combobox](https://base-ui.com/react/components/combobox).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `ArrowDown / ArrowUp` | Opens the list and moves through it. |
+| `Enter` | Picks the highlighted option. |
+| `Escape` | Closes the list. |
+| `Backspace` | Removes the last chip when the input is empty. |

@@ -1,0 +1,39 @@
+Both times are on the same day, so the end must be later than the start. For a shift that passes midnight, use two [Time Fields](/docs/components/time-field).
+
+<Demo name="time-range-field" />
+
+## Usage
+
+```tsx
+import { TimeRangeField } from "szym-ui";
+
+<TimeRangeField label="Opening hours" />
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `{ start, end } \| null` | None | Selected range, when you control it. |
+| `defaultValue` | `{ start, end } \| null` | None | Starting selected range. |
+| `onValueChange` | `(value: { start, end } \| null) => void` | None | Runs when the value changes. |
+| `label` | `ReactNode` | None | Visible label. Without one, pass `aria-label`. |
+| `description` | `ReactNode` | None | Help text below the field. |
+| `errorMessage` | `ReactNode` | None | Text shown when the field is invalid. |
+| `startName` | `string` | None | Form field name for the start. |
+| `endName` | `string` | None | Form field name for the end. |
+| `hourCycle` | `12 \| 24` | None | Overrides the clock format set by the language. |
+| `orderMessage` | `ReactNode` | `"The end can't be before the start."` | Error for a reversed range. |
+| `required` | `boolean` | `false` | Whether a value is needed to submit the form. |
+| `invalid` | `boolean` | `false` | Marks the field as wrong and shows `errorMessage`. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `ArrowUp / ArrowDown` | Raises or lowers the focused segment. |
+| `ArrowLeft / ArrowRight` | Moves between segments. |
+| `0–9` | Types into the segment, then moves on. |
+| `Backspace` | Clears the segment. |

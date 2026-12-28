@@ -1,0 +1,32 @@
+A meter shows a level, such as disk space. For a task that is moving forward, use [Progress](/docs/components/progress).
+
+<Demo name="meter" />
+
+## Usage
+
+```tsx
+import { Meter } from "szym-ui";
+
+<Meter label="Storage used" value={72} showValue />
+```
+
+## Changing the colour
+
+```tsx
+<Meter label="Storage used" value={94} indicatorClassName="bg-destructive" />
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `number` | None | Current level. |
+| `min` | `number` | `0` | Lowest value. |
+| `max` | `number` | `100` | Highest value. |
+| `label` | `ReactNode` | None | Visible label. Without one, pass `aria-label`. |
+| `showValue` | `boolean` | `false` | Shows the value next to the label. |
+| `format` | `Intl.NumberFormatOptions` | None | How the value is written. |
+| `indicatorClassName` | `string` | None | Classes for the filled part. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI meter](https://base-ui.com/react/components/meter).

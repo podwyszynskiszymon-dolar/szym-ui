@@ -1,0 +1,42 @@
+Combines [Date Range Field](/docs/components/date-range-field) and [Range Calendar](/docs/components/range-calendar). It works with whole days.
+
+<Demo name="date-range-picker" />
+
+## Usage
+
+```tsx
+import { DateRangePicker } from "szym-ui";
+
+<DateRangePicker label="Rental days" />
+```
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` | `{ start, end } \| null` | None | Selected range, when you control it. |
+| `defaultValue` | `{ start, end } \| null` | None | Starting selected range. |
+| `onValueChange` | `(value: { start, end } \| null) => void` | None | Runs when the value changes. |
+| `label` | `ReactNode` | None | Visible label. Without one, pass `aria-label`. |
+| `description` | `ReactNode` | None | Help text below the field. |
+| `errorMessage` | `ReactNode` | None | Text shown when the field is invalid. |
+| `numberOfMonths` | `number` | `1` | Months shown in the popup. |
+| `keepOpen` | `boolean` | `false` | Leaves the calendar open after a choice. |
+| `startName` | `string` | None | Form field name for the start. |
+| `endName` | `string` | None | Form field name for the end. |
+| `minValue` | `DateValue` | None | Earliest allowed date. |
+| `maxValue` | `DateValue` | None | Latest allowed date. |
+| `isDateUnavailable` | `(date: DateValue) => boolean` | None | Blocks single days. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `ArrowUp / ArrowDown` | Raises or lowers the focused segment. |
+| `ArrowLeft / ArrowRight` | Moves between segments. |
+| `0–9` | Types into the segment, then moves on. |
+| `Arrow keys` | Move by one day or week. |
+| `PageUp / PageDown` | Move by one month. |
+| `Escape` | Closes the calendar. |

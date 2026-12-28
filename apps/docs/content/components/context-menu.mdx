@@ -1,0 +1,45 @@
+People may never think to right-click, so offer the same actions somewhere visible too. On touch screens, a long press opens it.
+
+<Demo name="context-menu" />
+
+## Usage
+
+```tsx
+import { ContextMenu } from "szym-ui";
+
+<ContextMenu.Root>
+  <ContextMenu.Trigger />
+  <ContextMenu.Content>
+    <ContextMenu.Item />
+    <ContextMenu.Separator />
+  </ContextMenu.Content>
+</ContextMenu.Root>
+```
+
+## Items
+
+- `Item` runs an action through `onClick`. Set `variant="destructive"` for deletions.
+- `LinkItem` is a real link. Pass `href`.
+- `CheckboxItem` takes `checked` and `onCheckedChange`.
+- `RadioGroup` and `RadioItem` pick one value.
+- `Sub`, `SubTrigger` and `SubContent` nest a menu.
+- `Shortcut` shows a hint only. It doesn't listen for the key.
+
+## Props
+
+### ContextMenu.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `onOpenChange` | `(open: boolean) => void` | None | Runs when the menu opens or closes. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+
+The parts also accept the props listed for [Base UI context menu](https://base-ui.com/react/components/context-menu).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `ArrowUp / ArrowDown` | Moves between items. |
+| `ArrowRight / ArrowLeft` | Opens or closes a submenu. |
+| `Escape` | Closes the menu. |

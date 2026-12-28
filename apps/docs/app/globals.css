@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "szym-ui/theme.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-input-hover) transparent;
+  }
+  html {
+    scroll-padding-top: 6rem;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  body {
+    isolation: isolate;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Shiki emits both themes; pick one by the .dark class. */
+.shiki,
+.shiki span {
+  background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+}

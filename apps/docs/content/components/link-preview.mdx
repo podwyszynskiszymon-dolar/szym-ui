@@ -1,0 +1,43 @@
+The preview is extra. Touch users can't see it, so never put essential information there.
+
+<Demo name="link-preview" />
+
+## Usage
+
+```tsx
+import { LinkPreview } from "szym-ui";
+
+<LinkPreview.Root>
+  <LinkPreview.Trigger href="https://example.com" />
+  <LinkPreview.Content />
+</LinkPreview.Root>
+```
+
+## Props
+
+### LinkPreview.Trigger
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `href` | `string` | None | Link address. |
+| `delay` | `number` | `600` | Milliseconds before it opens. |
+| `closeDelay` | `number` | `300` | Milliseconds before it closes. |
+
+### LinkPreview.Content
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | None | Preferred side of the trigger. It flips when there is no room. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along that side. |
+| `sideOffset` | `number` | `8` | Gap to the trigger in pixels. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI preview card](https://base-ui.com/react/components/preview-card).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Tab` | Focusing the link opens the preview. |
+| `Enter` | Follows the link. |
+| `Escape` | Closes the preview. |

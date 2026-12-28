@@ -1,0 +1,60 @@
+<Demo name="dialog" />
+
+## Usage
+
+```tsx
+import { Dialog } from "szym-ui";
+
+<Dialog.Root>
+  <Dialog.Trigger />
+  <Dialog.Content>
+    <Dialog.Title />
+    <Dialog.Description />
+    <Dialog.Close />
+  </Dialog.Content>
+</Dialog.Root>
+```
+
+## Opening it from code
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Dialog.Root open={open} onOpenChange={setOpen}>
+  <Dialog.Content>
+    <Dialog.Title>Welcome back</Dialog.Title>
+  </Dialog.Content>
+</Dialog.Root>;
+```
+
+Always include a `Dialog.Title`. Screen readers announce it when the dialog opens. To hide it visually, add `className="sr-only"`.
+
+## Props
+
+### Dialog.Root
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Open state, when you control it. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Runs when it opens or closes. |
+| `modal` | `boolean \| "trap-focus"` | `true` | Whether the page behind is blocked. |
+| `disablePointerDismissal` | `boolean` | `false` | Stops outside clicks from closing it. |
+
+### Dialog.Content
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `showClose` | `boolean` | `true` | Shows the X button. |
+| `closeLabel` | `string` | `"Close"` | Name of the X button for screen readers. |
+| `initialFocus` | `RefObject` | None | Element to focus first. |
+| `className` | `string` | None | Adds classes. Yours win over the defaults. |
+
+The parts also accept the props listed for [Base UI dialog](https://base-ui.com/react/components/dialog).
+
+## Keyboard
+
+| Key | Result |
+| --- | --- |
+| `Escape` | Closes the dialog. |
+| `Tab` | Moves between controls inside the dialog. |

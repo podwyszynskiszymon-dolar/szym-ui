@@ -1,0 +1,99 @@
+There are two ways to change how things look: tokens for the whole site, and classes for one component.
+
+## Tokens
+
+Tokens are CSS variables. Override them after importing the theme:
+
+```css
+@import "tailwindcss";
+@import "szym-ui/theme.css";
+
+:root {
+  --primary: #0f5132;
+  --primary-foreground: #ffffff;
+  --radius-base: 4px;
+}
+
+.dark {
+  --primary: #8fd3ae;
+  --primary-foreground: #0d0d0d;
+}
+```
+
+Set colours in both themes, and check that text stays readable on them.
+
+### Colours
+
+| Token | Used for |
+| --- | --- |
+| `--background` | Page and input background |
+| `--background-alt` | Popups, menus and cards |
+| `--foreground` | Main text |
+| `--foreground-alt` | Longer, softer text |
+| `--muted` | Hover states and quiet surfaces |
+| `--muted-foreground` | Hints and placeholders |
+| `--primary` | Main buttons, checked controls and focus outlines |
+| `--primary-foreground` | Text on `--primary` |
+| `--accent` | Highlighted surfaces of your own |
+| `--accent-foreground` | Text on `--accent` |
+| `--destructive` | Errors and deletions |
+| `--destructive-foreground` | Text on `--destructive` |
+| `--rating` | Rating stars |
+| `--border` | Dividers and card edges |
+| `--border-input` | Edges of form controls |
+| `--border-input-hover` | The same edges on hover |
+| `--track` | Unfilled part of sliders, switches and progress bars |
+| `--thumb` | Handle of sliders and switches |
+| `--overlay` | Layer behind dialogs |
+
+### Shape
+
+`--radius-base` sets the corner radius of inputs and buttons. Cards, menu items and small controls are calculated from it, so one change keeps them in proportion.
+
+### In your own markup
+
+Each token is also a Tailwind class:
+
+```tsx
+<div className="rounded-card border border-border bg-background-alt p-5 shadow-card">
+  <p className="text-muted-foreground">Matches the kit</p>
+</div>
+```
+
+The extra sizes are `rounded-input`, `rounded-card`, `rounded-card-sm`, `h-input`, `h-input-sm`, `shadow-mini`, `shadow-card` and `shadow-popover`.
+
+## Classes
+
+Pass `className` to change one component. Conflicts are resolved for you, so this button is fully round:
+
+```tsx
+<Button className="rounded-full px-8">Book a session</Button>
+```
+
+### Styling by state
+
+Components show their state as data attributes, which Tailwind can target:
+
+```tsx
+<Switch className="data-checked:bg-green-600" />
+```
+
+For most components, `className` can also be a function of the state:
+
+```tsx
+<Switch className={(state) => (state.checked ? "bg-green-600" : "")} />
+```
+
+### Joining classes yourself
+
+`cn` is the helper the kit uses. Later classes win.
+
+```tsx
+import { cn } from "szym-ui";
+
+<div className={cn("rounded-card p-4", large && "p-8")} />;
+```
+
+## Motion
+
+Popups fade and scale over 150 to 200 milliseconds. The kit turns its transitions off for people who ask their device for reduced motion.
